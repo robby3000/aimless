@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-11-23",
+  "updated": "2026-11-28",
   "sites": [
     {
       "host": "aimlessearth.neocities.org",
@@ -42,6 +42,13 @@
       "url": "https://aimlessearth.neocities.org/aimless/walk-20261123-tj6kjm.html",
       "title": "brick-tile-507",
       "date": "2026-11-23",
+      "site": "aimlessearth.neocities.org"
+    },
+    {
+      "slug": "walk-20261127-zbrhlr",
+      "url": "https://aimlessearth.neocities.org/aimless/walk-20261127-zbrhlr.html",
+      "title": "moss-brick-344",
+      "date": "2026-11-27",
       "site": "aimlessearth.neocities.org"
     }
   ]
