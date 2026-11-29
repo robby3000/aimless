@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-11-28",
+  "updated": "2026-11-29",
   "sites": [
     {
       "host": "aimlessearth.neocities.org",
@@ -49,6 +49,13 @@
       "url": "https://aimlessearth.neocities.org/aimless/walk-20261127-zbrhlr.html",
       "title": "moss-brick-344",
       "date": "2026-11-27",
+      "site": "aimlessearth.neocities.org"
+    },
+    {
+      "slug": "walk-20261128-127qw8",
+      "url": "https://aimlessearth.neocities.org/aimless/walk-20261128-127qw8.html",
+      "title": "slate-drain-709",
+      "date": "2026-11-28",
       "site": "aimlessearth.neocities.org"
     }
   ]
