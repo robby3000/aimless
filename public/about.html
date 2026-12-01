@@ -88,6 +88,14 @@ h3 { font-family: var(--serif); font-weight: 400; font-size: 1.35rem; line-heigh
 .shots { margin-top: 40px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
 .shots img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border: 1px solid var(--rule); border-radius: 2px; }
 
+
+/* Photo lightbox: tap a shot to expand, tap again to close.
+   Dimming matches the Contact Sheet skin's lightbox. */
+.shots img { cursor: zoom-in; }
+.lightbox { position: fixed; inset: 0; z-index: 60; display: flex; align-items: center; justify-content: center; background: rgba(13, 11, 8, 0.97); cursor: zoom-out; padding: 20px; }
+.lightbox[hidden] { display: none; }
+.lightbox img { width: auto; height: auto; max-width: 100%; max-height: 100%; object-fit: contain; border: 1px solid var(--rule); border-radius: 2px; }
+
 /* Keepsake cards: two side by side */
 .cards { margin-top: 24px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; max-width: 40em; }
 .cards img { width: 100%; border: 1px solid var(--rule); border-radius: 2px; }
@@ -182,7 +190,7 @@ footer { border-top: 1px solid var(--rule); padding: 70px 0 60px; }
           <img loading="lazy" src="./images/about/aimless-vent-post-246-4.jpg" alt="Aimless walk image - street scene, rain, East Village, Manhattan, NYC">
           <img loading="lazy" src="./images/about/aimless-rust-ash-482-3.jpg" alt="Aimless walk image - fern fronds close up, treated with the Wobbletone filter 'Mappage'">
         </div>
-        <p>Along the way, the idea grew beyond a simple walking experiment. I started playing with words, voices, photographic filters and ways of capturing the experience. Each walk became a small, unpredictable collaboration between the technology, the environment and the person holding the camera.</p>
+        <p>Along the way, the idea grew beyond a simple walking experiment. I started playing with words, voices, photographic filters and ways of capturing the experience. Each walk became a small, unpredictable collaboration between the technology, the environment and myself as the photographer.</p>
         <p>It was important to me to include some quality photo effects filters, so I built a sister app called <a href="https://wobbletone.com" target="_blank" rel="noopener">Wobbletone</a>, which is a custom filter engine that runs on the same image processing technology as Aimless. You can create sophisticated photo and creative effects in Wobbletone and import them into Aimless.</p>
         <p>That's what Aimless is really about: visual art, creativity, serendipity, and a little bit of adventure in otherwise ordinary places.</p>
       </section>
@@ -199,7 +207,7 @@ footer { border-top: 1px solid var(--rule); padding: 70px 0 60px; }
         <h2>Commission your own Aimless</h2>
         <p class="sub">A bespoke walking and exploration experience for your event, place or brand.</p>
         <p>What if you could turn a park, a neighbourhood, a festival or an entire city into an interactive adventure?</p>
-        <p>Commission your own special edition, complete with custom visual identity, special challenges, bespoke voices, exclusive photographic filters, skins and location-specific experiences.</p>
+        <p>Commission your own special edition, complete with custom visual identity, special challenges, unique voices, exclusive photographic filters, skins and location-specific experiences.</p>
         <p>This is not a re-skin of the public app. Each commission is a bespoke build on the same technology, designed and configured around your event, location or organisation. We design it together. It starts with a conversation about your place or event, and what you want people to do, feel or find.</p>
         <p>Give people a reason to explore, discover and engage with their surroundings in an entirely different way.</p>
         <h3>Zero install friction</h3>
@@ -223,8 +231,8 @@ footer { border-top: 1px solid var(--rule); padding: 70px 0 60px; }
           <div class="qr-tile"><svg class="qr" viewBox="-2 -2 29 29" shape-rendering="crispEdges" role="img" aria-label="QR code: aimless.earth"><path d="M0 0h7v1h-7zM8 0h2v1h-2zM13 0h2v1h-2zM18 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM9 1h2v1h-2zM16 1h1v1h-1zM18 1h1v1h-1zM24 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM8 2h1v1h-1zM10 2h1v1h-1zM13 2h1v1h-1zM15 2h1v1h-1zM18 2h1v1h-1zM20 2h3v1h-3zM24 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM10 3h5v1h-5zM18 3h1v1h-1zM20 3h3v1h-3zM24 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM9 4h2v1h-2zM12 4h2v1h-2zM18 4h1v1h-1zM20 4h3v1h-3zM24 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM8 5h1v1h-1zM11 5h1v1h-1zM13 5h1v1h-1zM18 5h1v1h-1zM24 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h7v1h-7zM12 7h1v1h-1zM15 7h2v1h-2zM0 8h1v1h-1zM2 8h1v1h-1zM6 8h2v1h-2zM9 8h1v1h-1zM11 8h2v1h-2zM16 8h1v1h-1zM19 8h1v1h-1zM22 8h1v1h-1zM24 8h1v1h-1zM0 9h1v1h-1zM3 9h3v1h-3zM9 9h2v1h-2zM12 9h1v1h-1zM14 9h2v1h-2zM18 9h2v1h-2zM21 9h1v1h-1zM23 9h2v1h-2zM0 10h4v1h-4zM5 10h2v1h-2zM8 10h1v1h-1zM10 10h1v1h-1zM13 10h1v1h-1zM15 10h1v1h-1zM17 10h1v1h-1zM20 10h3v1h-3zM24 10h1v1h-1zM0 11h2v1h-2zM3 11h1v1h-1zM9 11h4v1h-4zM15 11h1v1h-1zM17 11h1v1h-1zM21 11h1v1h-1zM0 12h2v1h-2zM3 12h1v1h-1zM6 12h1v1h-1zM8 12h2v1h-2zM11 12h2v1h-2zM15 12h1v1h-1zM18 12h2v1h-2zM24 12h1v1h-1zM2 13h1v1h-1zM4 13h2v1h-2zM9 13h1v1h-1zM12 13h2v1h-2zM15 13h2v1h-2zM18 13h2v1h-2zM23 13h2v1h-2zM0 14h2v1h-2zM4 14h1v1h-1zM6 14h3v1h-3zM12 14h4v1h-4zM21 14h2v1h-2zM24 14h1v1h-1zM2 15h3v1h-3zM7 15h2v1h-2zM10 15h3v1h-3zM15 15h1v1h-1zM17 15h1v1h-1zM19 15h3v1h-3zM0 16h4v1h-4zM6 16h1v1h-1zM13 16h8v1h-8zM23 16h1v1h-1zM8 17h1v1h-1zM10 17h1v1h-1zM13 17h1v1h-1zM15 17h2v1h-2zM20 17h1v1h-1zM24 17h1v1h-1zM0 18h7v1h-7zM8 18h2v1h-2zM11 18h1v1h-1zM16 18h1v1h-1zM18 18h1v1h-1zM20 18h1v1h-1zM24 18h1v1h-1zM0 19h1v1h-1zM6 19h1v1h-1zM10 19h1v1h-1zM13 19h1v1h-1zM15 19h2v1h-2zM20 19h1v1h-1zM23 19h1v1h-1zM0 20h1v1h-1zM2 20h3v1h-3zM6 20h1v1h-1zM10 20h4v1h-4zM15 20h6v1h-6zM24 20h1v1h-1zM0 21h1v1h-1zM2 21h3v1h-3zM6 21h1v1h-1zM9 21h2v1h-2zM12 21h1v1h-1zM15 21h1v1h-1zM17 21h1v1h-1zM20 21h1v1h-1zM22 21h2v1h-2zM0 22h1v1h-1zM2 22h3v1h-3zM6 22h1v1h-1zM8 22h1v1h-1zM12 22h3v1h-3zM16 22h2v1h-2zM19 22h3v1h-3zM23 22h2v1h-2zM0 23h1v1h-1zM6 23h1v1h-1zM9 23h1v1h-1zM11 23h2v1h-2zM14 23h1v1h-1zM16 23h5v1h-5zM0 24h7v1h-7zM8 24h2v1h-2zM13 24h2v1h-2zM16 24h3v1h-3zM21 24h1v1h-1zM24 24h1v1h-1z"/></svg></div>
           <p class="big">Point your phone's camera here,<br>or open <b>aimless.earth</b>.</p>
         </div>
-        <p>Aimless is a website that installs like an app. It's free. On your phone, open aimless.earth in Safari on iPhone or Chrome on Android, then add it to your home screen: it gets its own icon, runs full screen, and keeps your walk archive safer from being cleared by the browser or phone operating system.</p>
-        <p>If you take a walk, share the artifact you create. Use <a href="https://www.tumblr.com/tagged/aimlesswalk" target="_blank" rel="noopener">#aimlesswalk</a> anywhere you share to help other wanderers find your discoveries too. Aimless makes it very easy to build an archive of your walks. Your archive can be a website or you can share walks privately.</p>
+        <p>Aimless is a website that installs like an app. It's free. On your phone, open aimless.earth in Safari on iPhone or Chrome on Android, then add it to your home screen: it gets its own icon and runs full screen. Installing it also keeps your walk archive safer from being cleared by the browser or phone operating system.</p>
+        <p>If you take a walk, share the artifact you create. Use #aimlesswalk anywhere you share to help other wanderers find your discoveries too. Aimless makes it very easy to build an archive of your walks. Your archive can be a website or you can share walks privately.</p>
         <p>You don't need a plan or a destination, you don't even need a reason.</p>
         <p class="sig">Go nowhere. Somewhere.</p>
         <div class="btn-row">
@@ -236,6 +244,8 @@ footer { border-top: 1px solid var(--rule); padding: 70px 0 60px; }
     </div>
   </div>
 </div>
+
+<div class="lightbox" id="lightbox" hidden><img alt=""></div>
 
 <footer>
   <div class="wrap">
@@ -264,6 +274,28 @@ footer { border-top: 1px solid var(--rule); padding: 70px 0 60px; }
       }, function () { share.textContent = url; });
     }
   });
+
+
+  // Photo lightbox: tap a shot to expand it (never beyond its natural
+  // size — a plain img does not upscale), tap anywhere to close.
+  var lb = document.getElementById('lightbox');
+  var lbImg = lb.querySelector('img');
+  document.querySelectorAll('.shots img').forEach(function (img) {
+    img.addEventListener('click', function () {
+      lbImg.src = img.src;
+      lbImg.alt = img.alt;
+      lb.hidden = false;
+      document.body.style.overflow = 'hidden';
+    });
+  });
+  function closeLb() {
+    if (lb.hidden) return;
+    lb.hidden = true;
+    lbImg.removeAttribute('src');
+    document.body.style.overflow = '';
+  }
+  lb.addEventListener('click', closeLb);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeLb(); });
 
   // The rail is the page's route: sections behind you are "seen", the one
   // you're reading is "now" (coral).
