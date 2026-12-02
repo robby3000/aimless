@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-11-29",
+  "updated": "2026-12-02",
   "sites": [
     {
       "host": "aimlessearth.neocities.org",
@@ -56,6 +56,13 @@
       "url": "https://aimlessearth.neocities.org/aimless/walk-20261128-127qw8.html",
       "title": "slate-drain-709",
       "date": "2026-11-28",
+      "site": "aimlessearth.neocities.org"
+    },
+    {
+      "slug": "walk-20261201-53pr4v",
+      "url": "https://aimlessearth.neocities.org/aimless/walk-20261201-53pr4v.html",
+      "title": "gate-arch-121",
+      "date": "2026-12-01",
       "site": "aimlessearth.neocities.org"
     }
   ]
