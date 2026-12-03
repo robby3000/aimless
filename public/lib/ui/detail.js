@@ -1689,6 +1689,9 @@ async function drawCard(ctx, w, h, walk, photo, card) {   // photo: { dataUrl?, 
     if (img) {
       const rendered = await renderPhotoToCanvas(img, { spec: effectiveSpec(photo, 'original') }, w, h);
       ctx.drawImage(rendered, 0, 0);
+      // High-key and contrasty photos otherwise swallow the white trace.
+      ctx.fillStyle = 'rgba(0,0,0,0.4)';
+      ctx.fillRect(0, 0, w, h);
       onPhoto = true;
     }
     if (!photo.dataUrl) URL.revokeObjectURL(src);
@@ -1846,11 +1849,11 @@ document.getElementById('btn-detail-export').addEventListener('click', () => {
   const iosShareCoversSave = isIOS(navigator.userAgent, navigator.maxTouchPoints > 0);
   document.getElementById('row-save-images').hidden = iosShareCoversSave;
   document.getElementById('images-row-sub').textContent = iosShareCoversSave
-    ? 'Send every photo via the share menu - includes Save to Photos'
-    : 'Send every photo via the share menu';
+    ? 'Send the card and every photo via the share menu - includes Save to Photos'
+    : 'Send the card and every photo via the share menu';
   document.getElementById('save-images-sub').textContent = /Android/i.test(navigator.userAgent)
-    ? 'Download each photo - lands in your gallery'
-    : 'Download each photo';
+    ? 'Download the card and each photo - lands in your gallery'
+    : 'Download the card and each photo';
   exportSheetCtl.open();
 });
 
@@ -1898,9 +1901,9 @@ async function sharePageLink() {
   }
 }
 
-// Every walk photo as a filtered JPEG File, or null when the walk has
-// none or they cannot be rendered. Shared by the export sheet's share
-// and save-to-files rows.
+// Every walk photo as a filtered JPEG File, preceded by the trace card,
+// or null when the walk has none or they cannot be rendered. Shared by
+// the export sheet's share and save-to-files rows.
 async function walkPhotoFiles() {
   const db = await dbPromise;
   const photos = db ? await byIndex(db, 'photos', 'walkId', currentDetailWalk.id) : [];
@@ -1908,6 +1911,8 @@ async function walkPhotoFiles() {
   if (!photos.length) { showToast('No photos on this walk'); return null; }
   const files = [];
   try {
+    const cardBlob = await buildShareCard(currentDetailWalk, photos[0]);
+    files.push(new File([cardBlob], `aimless-${currentDetailWalk.seed}-card.png`, { type: 'image/png' }));
     for (const [i, photo] of photos.entries()) {
       const { img } = await photoSource(photo);
       if (!img) continue;
@@ -1916,11 +1921,10 @@ async function walkPhotoFiles() {
       if (blob) files.push(new File([blob], `aimless-${currentDetailWalk.seed}-${i + 1}.jpg`, { type: 'image/jpeg' }));
     }
   } catch (err) {
-    console.error('Photo render failed:', err);
+    console.error('Image render failed:', err);
     alert(`This filter could not render on this device: ${err.message}`);
     return null;
   }
-  if (!files.length) { showToast('Could not render the photos'); return null; }
   return files;
 }
 
@@ -1929,7 +1933,7 @@ async function walkPhotoFiles() {
 // land in the gallery's Downloads album.
 function downloadPhotoFiles(files) {
   files.forEach((f, i) => setTimeout(() => downloadFile(f.name, f, f.type), i * 300));
-  showToast(`Downloading ${files.length} photo${files.length === 1 ? '' : 's'}`);
+  showToast(`Downloading ${files.length} image${files.length === 1 ? '' : 's'}`);
 }
 
 // Sheet row dispatch. Each action body is the verbatim logic from the old
