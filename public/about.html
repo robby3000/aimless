@@ -52,6 +52,8 @@ h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(2.6rem, 5.4vw
 h1 em { color: var(--trace); }
 .lead { font-size: 1.16rem; line-height: 1.65; max-width: 32em; text-wrap: pretty; }
 .lead + .lead { margin-top: 16px; color: var(--fg-dim); font-size: 1.06rem; }
+.open a { color: var(--trace); text-decoration: none; border-bottom: 1px solid rgba(122, 184, 255, 0.35); }
+.open a:hover { border-bottom-color: var(--trace); }
 .open svg { width: 100%; max-width: 340px; height: auto; margin-left: auto; display: block; overflow: visible; cursor: pointer; }
 .tr-line { stroke-dasharray: 1; stroke-dashoffset: 1; animation: tr-draw 5s ease-in-out 0.25s forwards; }
 .tr-dot { opacity: 0; animation: tr-pop 0.35s ease-out forwards; }
@@ -111,8 +113,6 @@ h3 { font-family: var(--serif); font-weight: 400; font-size: 1.35rem; line-heigh
 /* CTA + buttons */
 .cta-q { font-family: var(--serif); font-size: 1.3rem !important; color: var(--fg) !important; margin-top: 40px !important; }
 .btn-row { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
-.btn-row a.pill { border: 1px solid var(--rule) !important; border-radius: 999px; padding: 8px 18px; font-size: 0.92rem; color: var(--fg); }
-.btn-row a.pill:hover { border-color: var(--trace) !important; color: var(--trace); }
 .btn-row a.solid { border-radius: 999px; padding: 8px 18px; font-size: 0.92rem; font-weight: 600; background: var(--fg); color: var(--bg); border-bottom: 0 !important; }
 .btn-row a.solid:hover { background: var(--trace); }
 .kofi { margin-top: 26px; }
@@ -121,11 +121,32 @@ h3 { font-family: var(--serif); font-weight: 400; font-size: 1.35rem; line-heigh
 
 .chapter > p.sig { margin-top: 40px; font-family: var(--serif); font-style: italic; font-size: 1.35rem; color: var(--fg); }
 
+/* Recent walk cards */
+.lp-recent { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin: 40px 0 0; }
+.lp-recent a { text-decoration: none; display: block; border-bottom: 0 !important; }
+.lp-recent img { width: 100%; aspect-ratio: 1200 / 630; object-fit: cover; border-radius: 2px; border: 1px solid var(--rule); transition: transform 0.4s ease, border-color 0.4s; }
+.lp-recent a:hover img { transform: translateY(-3px); border-color: rgba(122, 184, 255, 0.5); }
+.lp-recent .lp-seed { font-family: var(--mono); font-size: 0.8rem; color: var(--trace); margin-top: 10px; }
+.lp-recent .lp-date { font-size: 0.78rem; color: var(--fg-faint); }
+.lp-textlink { display: inline-block; margin-top: 24px; font-family: var(--serif); font-style: italic; font-size: 1.15rem; }
+
 /* Footer (as landing) */
-footer { border-top: 1px solid var(--rule); padding: 70px 0 60px; }
-.small-links { display: flex; gap: 30px; flex-wrap: wrap; font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase; }
-.small-links a { color: var(--fg-faint); text-decoration: none; }
-.small-links a:hover { color: var(--fg); }
+.lp-footer { border-top: 1px solid var(--rule); padding: 90px 56px 60px; }
+.lp-foot { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 72px; max-width: 1160px; margin: 0 auto; }
+.lp-letter h3 { font-family: var(--serif); font-weight: 400; font-size: 1.5rem; margin: 0 0 6px; }
+.lp-letter p { color: var(--fg-dim); font-size: 0.95rem; margin: 0 0 18px; }
+.lp-sub { display: inline-block; margin-top: 6px; padding: 11px 18px; background: var(--fg); color: var(--bg); border-radius: 6px; font-weight: 600; font-size: 0.9rem; text-decoration: none; }
+.lp-sub:hover { background: #fff; }
+.lp-channels { list-style: none; margin: 0; padding: 0; columns: 2; column-gap: 40px; }
+.lp-channels li { break-inside: avoid; padding: 7px 0; border-bottom: 1px solid var(--rule); font-size: 0.95rem; display: flex; justify-content: space-between; gap: 12px; }
+.lp-channels a { color: var(--fg); text-decoration: none; border-bottom: 0 !important; }
+.lp-ico { height: 1.05em; width: auto; vertical-align: -0.16em; margin-right: 0.45em; display: inline-block; }
+.lp-channels a:hover { color: var(--trace); }
+.lp-channels .lp-soon { font-family: var(--mono); font-size: 0.68rem; color: var(--fg-faint); align-self: center; }
+.lp-small-links { margin-top: 70px; display: flex; gap: 30px; flex-wrap: wrap; font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase; max-width: 1160px; margin-left: auto; margin-right: auto; }
+.lp-small-links a { color: var(--fg-faint); text-decoration: none; border-bottom: 0 !important; }
+.lp-small-links a:hover { color: var(--fg); }
+.lp-small-links .lp-tag { margin-left: auto; font-family: var(--serif); font-style: italic; text-transform: none; letter-spacing: 0; font-size: 0.95rem; color: var(--fg-faint); }
 
 @media (max-width: 900px) {
   .wrap { padding: 0 32px; }
@@ -136,6 +157,9 @@ footer { border-top: 1px solid var(--rule); padding: 70px 0 60px; }
   .body { grid-template-columns: 1fr; }
   .rail { display: none; }
   .cards { grid-template-columns: 1fr; max-width: 22em; }
+  .lp-foot { grid-template-columns: 1fr; gap: 40px; }
+  .lp-recent { grid-template-columns: 1fr 1fr; }
+  .lp-footer { padding: 70px 32px 50px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -173,6 +197,7 @@ footer { border-top: 1px solid var(--rule); padding: 70px 0 60px; }
       <ol>
         <li><a href="#top">Intro</a></li>
         <li><a href="#experiment">An experiment</a></li>
+        <li><a href="#walks">Some walks</a></li>
         <li><a href="#support">Support Aimless</a></li>
         <li><a href="#commission">Commissions</a></li>
         <li><a href="#go">Go wandering</a></li>
@@ -195,9 +220,23 @@ footer { border-top: 1px solid var(--rule); padding: 70px 0 60px; }
         <p>That's what Aimless is really about: visual art, creativity, serendipity, and a little bit of adventure in otherwise ordinary places.</p>
       </section>
 
+      <section class="chapter" id="walks" data-rail>
+        <h2>Some of my walks</h2>
+        <p>Published straight from the app to Neocities.</p>
+        <div class="lp-recent">
+        <a href="https://aimlessearth.neocities.org/aimless/walk-20261021-iijhkz.html"><img loading="lazy" src="https://aimlessearth.neocities.org/aimless/walk-20261021-iijhkz.jpg" alt="Share card for walk rust-tile-102"><div class="lp-seed">rust-tile-102</div><div class="lp-date">October 21, 2026</div></a>
+        <a href="https://aimlessearth.neocities.org/aimless/walk-20261020-h2piul.html"><img loading="lazy" src="https://aimlessearth.neocities.org/aimless/walk-20261020-h2piul.jpg" alt="Share card for walk vent-tile-106"><div class="lp-seed">vent-tile-106</div><div class="lp-date">October 20, 2026</div></a>
+        <a href="https://aimlessearth.neocities.org/aimless/walk-20261019-fnhox1.html"><img loading="lazy" src="https://aimlessearth.neocities.org/aimless/walk-20261019-fnhox1.jpg" alt="Share card for walk ash-rust-854"><div class="lp-seed">ash-rust-854</div><div class="lp-date">October 19, 2026</div></a>
+        <a href="https://aimlessearth.neocities.org/aimless/walk-20261018-e8szy2.html"><img loading="lazy" src="https://aimlessearth.neocities.org/aimless/walk-20261018-e8szy2.jpg" alt="Share card for walk hinge-rust-759"><div class="lp-seed">hinge-rust-759</div><div class="lp-date">October 18, 2026</div></a>
+        <a href="https://aimlessearth.neocities.org/aimless/walk-20261016-bfnj7q-17.html"><img loading="lazy" src="https://aimlessearth.neocities.org/aimless/walk-20261016-bfnj7q-17.jpg" alt="Share card for walk hinge-drain-419"><div class="lp-seed">hinge-drain-419</div><div class="lp-date">October 16, 2026</div></a>
+        <a href="https://aimlessearth.neocities.org/aimless/walk-20261014-8idly9.html"><img loading="lazy" src="https://aimlessearth.neocities.org/aimless/walk-20261014-8idly9.jpg" alt="Share card for walk kerb-gate-425"><div class="lp-seed">kerb-gate-425</div><div class="lp-date">October 14, 2026</div></a>
+        </div>
+        <a class="lp-textlink" href="https://aimlessearth.neocities.org/aimless/">All my walks &#8599;</a>
+      </section>
+
       <section class="chapter" id="support" data-rail>
         <h2>Help support me to keep Aimless wandering</h2>
-        <p>Aimless is an independent project by Robert Stanley, a photographer and maker based in New York, and offered freely to everyone. No subscriptions, no advertising, no tracking and no accounts.</p>
+        <p>Aimless is an independent project by me, Robert Stanley, a photographer and maker based in New York, and offered freely to everyone. No subscriptions, no advertising, no tracking and no accounts.</p>
         <p>If you enjoy using it, discovered somewhere unexpected, or simply like the idea behind it, please consider <a href="https://ko-fi.com/aimlessearth" target="_blank" rel="noopener">buying me a coffee</a>. Your support helps keep Aimless free, ad-free and independent, and gives me more time to develop new ideas, voices, filters and experiences.</p>
         <p>Every contribution, however small, makes a difference.</p>
         <p class="kofi"><a href="https://ko-fi.com/aimlessearth" target="_blank" rel="noopener"><img src="./images/kofi-support.png" alt="Support Aimless on Ko-fi" width="150" height="30"></a></p>
@@ -235,10 +274,6 @@ footer { border-top: 1px solid var(--rule); padding: 70px 0 60px; }
         <p>If you take a walk, share the artifact you create. Use #aimlesswalk anywhere you share to help other wanderers find your discoveries too. Aimless makes it very easy to build an archive of your walks. Your archive can be a website or you can share walks privately.</p>
         <p>You don't need a plan or a destination, you don't even need a reason.</p>
         <p class="sig">Go nowhere. Somewhere.</p>
-        <div class="btn-row">
-          <a class="pill" href="https://ko-fi.com/aimlessearth" target="_blank" rel="noopener">Support on Ko-fi</a>
-          <a class="pill" href="https://aimless.earth/ring" target="_blank" rel="noopener">Webring index</a>
-        </div>
       </section>
 
     </div>
@@ -247,13 +282,28 @@ footer { border-top: 1px solid var(--rule); padding: 70px 0 60px; }
 
 <div class="lightbox" id="lightbox" hidden><img alt=""></div>
 
-<footer>
-  <div class="wrap">
-    <nav class="small-links">
-      <a href="./">Home</a>
-      <a href="#" id="ab-share">Share</a>
-    </nav>
+<footer class="lp-footer">
+  <div class="lp-foot">
+    <div class="lp-letter">
+      <h3>Letters, occasionally</h3>
+      <p>New voices, new filters, and walks worth seeing. A few times a year.</p>
+      <a class="lp-sub" href="https://zc.vg/3ak7W" target="_blank" rel="noopener">Subscribe</a>
+    </div>
+    <ul class="lp-channels">
+      <li><a href="https://bsky.app/profile/aimless.earth" target="_blank" rel="noopener">Bluesky</a></li>
+      <li><a href="https://www.instagram.com/aimless.earth" target="_blank" rel="noopener">Instagram</a></li>
+      <li><a href="https://www.tumblr.com/aimlessearth" target="_blank" rel="noopener">Tumblr</a></li>
+      <li><a href="https://aimless.earth/ring" target="_blank" rel="noopener">Webring index</a></li>
+      <li><a href="https://wobbletone.com" target="_blank" rel="noopener">Wobbletone</a><span class="lp-soon">make filters</span></li>
+      <li><a href="mailto:contact@aimless.earth">Contact</a><span class="lp-soon">contact@aimless.earth</span></li>
+      <li><a href="https://ko-fi.com/aimlessearth" target="_blank" rel="noopener"><img class="lp-ico" loading="lazy" src="./images/ko-fi-logo.webp" alt="" width="161" height="130">Support Aimless</a></li>
+    </ul>
   </div>
+  <nav class="lp-small-links">
+    <a href="./">Home</a>
+    <a href="#" id="ab-share">Share</a>
+    <span class="lp-tag">Go nowhere. Somewhere.</span>
+  </nav>
 </footer>
 
 <script>

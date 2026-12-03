@@ -154,3 +154,9 @@ test('ringJoinMailto encodes subject and body with host, base and folder', () =>
   assert.ok(decoded.includes('https://rob.neocities.org/aimless/'));
   assert.ok(!parsed.search.includes(' '));
 });
+
+test('ring index links home and renders members newest first', () => {
+  const html = readFileSync(new URL('../public/ring/index.html', import.meta.url), 'utf8');
+  assert.ok(html.includes('href="https://aimless.earth" aria-label="Aimless home"'));
+  assert.ok(html.includes('registry.members.slice().reverse().map(memberLine)'));
+});
