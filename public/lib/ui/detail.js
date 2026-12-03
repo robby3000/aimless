@@ -1690,7 +1690,7 @@ async function drawCard(ctx, w, h, walk, photo, card) {   // photo: { dataUrl?, 
       const rendered = await renderPhotoToCanvas(img, { spec: effectiveSpec(photo, 'original') }, w, h);
       ctx.drawImage(rendered, 0, 0);
       // High-key and contrasty photos otherwise swallow the white trace.
-      ctx.fillStyle = 'rgba(0,0,0,0.4)';
+      ctx.fillStyle = 'rgba(0,0,0,0.55)';
       ctx.fillRect(0, 0, w, h);
       onPhoto = true;
     }
