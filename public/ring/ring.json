@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-02",
+  "updated": "2026-12-07",
   "sites": [
     {
       "host": "aimlessearth.neocities.org",
@@ -63,6 +63,13 @@
       "url": "https://aimlessearth.neocities.org/aimless/walk-20261201-53pr4v.html",
       "title": "gate-arch-121",
       "date": "2026-12-01",
+      "site": "aimlessearth.neocities.org"
+    },
+    {
+      "slug": "walk-20261207-dmxuty",
+      "url": "https://aimlessearth.neocities.org/aimless/walk-20261207-dmxuty.html",
+      "title": "drain-vent-530",
+      "date": "2026-12-07",
       "site": "aimlessearth.neocities.org"
     }
   ]
