@@ -30,15 +30,13 @@ jobs:
       # would ship an update that installed phones never see.
       - run: npm run stamp:check
 
-  deploy:
+  # Upload and deploy are separate jobs on purpose: deploy-pages looks up the
+  # github-pages artifact immediately after upload-pages-artifact finishes and
+  # intermittently finds nothing (actions/deploy-pages#451). The job boundary
+  # gives the artifact listing time to settle.
+  build:
     needs: check
     runs-on: ubuntu-latest
-    permissions:
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -47,5 +45,16 @@ jobs:
       - uses: actions/upload-pages-artifact@v5
         with:
           path: ./public
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - id: deployment
         uses: actions/deploy-pages@v5
