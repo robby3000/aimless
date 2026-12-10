@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-09",
+  "updated": "2026-12-10",
   "sites": [
     {
       "host": "aimlessearth.neocities.org",
@@ -77,6 +77,13 @@
       "url": "https://aimlessearth.neocities.org/aimless/walk-20261208-f3pm1r.html",
       "title": "moss-crow-404",
       "date": "2026-12-08",
+      "site": "aimlessearth.neocities.org"
+    },
+    {
+      "slug": "walk-20261209-gjxiab-2",
+      "url": "https://aimlessearth.neocities.org/aimless/walk-20261209-gjxiab-2.html",
+      "title": "bolt-arch-633",
+      "date": "2026-12-09",
       "site": "aimlessearth.neocities.org"
     }
   ]
