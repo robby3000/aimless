@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-10",
+  "updated": "2026-12-11",
   "sites": [
     {
       "host": "aimlessearth.neocities.org",
@@ -84,6 +84,13 @@
       "url": "https://aimlessearth.neocities.org/aimless/walk-20261209-gjxiab-2.html",
       "title": "bolt-arch-633",
       "date": "2026-12-09",
+      "site": "aimlessearth.neocities.org"
+    },
+    {
+      "slug": "walk-20261211-jdpopa",
+      "url": "https://aimlessearth.neocities.org/aimless/walk-20261211-jdpopa.html",
+      "title": "ash-ash-494",
+      "date": "2026-12-11",
       "site": "aimlessearth.neocities.org"
     }
   ]
