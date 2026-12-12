@@ -877,7 +877,7 @@ body > nav button.active {
   width: 100%;
   box-shadow: 0 8px 32px rgba(0,0,0,0.5);
 }
-#publish-box { max-width: 380px; }
+#publish-box { max-width: 380px; max-height: calc(85vh - 24px); max-height: calc(85svh - 24px); overflow-y: auto; }
 #confirm-text, #photo-hint-text { margin-bottom: 16px; font-size: 0.95rem; }
 #filename-label { margin-bottom: 10px; font-size: 0.95rem; }
 #filename-input, #site-address, #publish-desc {
@@ -922,8 +922,23 @@ body > nav button.active {
 #publish-download { width: 100%; margin-bottom: 10px; }
 #publish-open-host { width: 100%; margin-bottom: 14px; }
 #publish-open-host[hidden] { display: none; }
-.publish-actions-col { display: flex; flex-direction: column; gap: 10px; margin-bottom: 14px; }
-.publish-actions-col button { width: 100%; }
+/* Publish sheet layout: related controls sit in groups split by a hairline.
+   Rows are a title plus a dim description. Action rows put a compact
+   button (its label only) beside its description - the tip is never
+   inside the button, and secondary actions stay quieter than the
+   primary Build/Done button. */
+.publish-group { display: flex; flex-direction: column; gap: 12px; padding: 12px 0; border-top: 1px solid var(--surface-2); }
+.publish-group + .confirm-actions { padding-top: 14px; border-top: 1px solid var(--surface-2); }
+.publish-row { display: flex; flex-direction: column; gap: 2px; font-size: 0.9rem; }
+.publish-row .row-title { font-weight: 500; color: var(--fg); }
+#publish-box .row-sub { font-size: 0.78rem; color: var(--fg-dim); line-height: 1.4; margin: 0; }
+#publish-box .row-sub a { color: var(--accent); }
+.publish-row-check { flex-direction: row; align-items: flex-start; gap: 10px; cursor: pointer; }
+.publish-row-check input { accent-color: var(--accent); margin: 3px 0 0; flex-shrink: 0; }
+.publish-row-check .row-text { display: flex; flex-direction: column; gap: 2px; }
+.publish-action { display: grid; grid-template-columns: 8.5rem 1fr; align-items: center; gap: 12px; }
+.publish-action button { width: 100%; padding: 8px 10px; font-size: 0.85rem; }
+.publish-action-indent { margin-left: 23px; }
 .confirm-actions { display: flex; gap: 10px; justify-content: flex-end; }
 .confirm-actions button { min-width: 76px; }
 .confirm-actions button[disabled] { opacity: 0.45; }

@@ -825,10 +825,14 @@ document.getElementById('publish-open').addEventListener('click', () => {
 // asking for this site's address to be added to the registry's sites.
 // Once a site is in, its ring-ticked walks arrive by themselves via the
 // manifest - there is no per-walk ask.
-document.getElementById('publish-join-ring').addEventListener('click', () => {
-  if (!siteBase) return;
-  location.href = ringJoinMailto(RING_JOIN_ADDRESS, { host: siteLabel(siteBase), base: siteBase, folder: `${siteBase}aimless/` });
-});
+// Offered twice: under the ring checkbox on the build step, and on the
+// published step.
+for (const id of ['publish-join-ring', 'publish-join-ring-consent']) {
+  document.getElementById(id).addEventListener('click', () => {
+    if (!siteBase) return;
+    location.href = ringJoinMailto(RING_JOIN_ADDRESS, { host: siteLabel(siteBase), base: siteBase, folder: `${siteBase}aimless/` });
+  });
+}
 document.getElementById('publish-rebuild').addEventListener('click', () => {
   showPublishStep('consent');
 });

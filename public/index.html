@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#062a35">
   <!-- rewritten by scripts/stamp-sw.mjs alongside the sw.js cache name;
        excluded from the fingerprint by normalization (see stamp-sw.mjs) -->
-  <meta name="aimless-build" content="aimless-v0.2.0-2f4d06a1">
+  <meta name="aimless-build" content="aimless-v0.2.0-d0137853">
   <meta name="description" content="Follow an arrow, walk to random waypoints. At each one: a verse drawn from that exact location, and one photograph. Come back with a story.">
   <!-- Share card for aimless.earth links. og:image must be absolute:
        crawlers do not resolve relative paths, and the all-relative
@@ -795,8 +795,19 @@
         <div class="publish-heading" id="publish-heading-consent">Publish to your website</div>
         <div class="publish-url" id="publish-url"></div>
         <button class="link-btn" id="publish-change-site">change site</button>
-        <label class="publish-check"><input type="checkbox" id="publish-ring"> Add to the Aimless webring</label>
-        <p class="publish-note">The ring chains published walks together. Ticking it lists your page's address on <a href="https://aimless.earth/ring/" target="_blank" rel="noopener">aimless.earth/ring/</a>. Anyone with the link can see this page.</p>
+        <div class="publish-group">
+          <div class="publish-row">
+            <span class="row-title">Site index</span>
+            <span class="row-sub">Your site index shows all your published walks with their share images. <a href="https://aimlessearth.neocities.org/aimless/" target="_blank" rel="noopener">See an example</a></span>
+          </div>
+        </div>
+        <div class="publish-group">
+          <label class="publish-row publish-row-check">
+            <input type="checkbox" id="publish-ring">
+            <span class="row-text"><span class="row-title">Add to the Aimless webring</span><span class="row-sub">The ring chains published walks together from all Aimless wanderers who participate in the ring. Your walk joins automatically once your site is in. <a href="https://aimless.earth/ring/" target="_blank" rel="noopener">aimless.earth/ring</a></span></span>
+          </label>
+          <div class="publish-action publish-action-indent"><button id="publish-join-ring-consent">Join the webring</button><span class="row-sub">Sends a pre-filled email asking for your site to be added.</span></div>
+        </div>
         <div class="confirm-actions">
           <button id="btn-publish-consent-cancel">Cancel</button>
           <button id="btn-publish-build" class="btn-primary">Build files</button>
@@ -819,15 +830,19 @@
         <button class="link-btn" id="publish-change-site-2">change site</button>
         <div class="publish-url publish-url-index" id="publish-index-url" hidden></div>
         <p class="publish-note">Built <span id="publish-built-when"></span>.<span id="publish-base-note" hidden></span></p>
-        <label class="publish-check"><input type="checkbox" id="publish-hidden"> Hide from the site index</label>
-        <label class="publish-check"><input type="checkbox" id="publish-ring-managed"> Include in the webring</label>
-        <p class="publish-note">If you change these settings then select 'Update index' below and re-upload the regenerated files.</p>
-        <div class="publish-actions-col">
-          <button id="publish-share-link">Share link</button>
-          <button id="publish-open">Open</button>
-          <button id="publish-rebuild">Rebuild files</button>
-          <button id="publish-update-index">Update index</button>
-          <button id="publish-join-ring">Join the webring</button>
+        <div class="publish-group">
+          <label class="publish-row publish-row-check"><input type="checkbox" id="publish-hidden"><span class="row-title">Hide from the site index</span></label>
+          <label class="publish-row publish-row-check"><input type="checkbox" id="publish-ring-managed"><span class="row-title">Include in the webring</span></label>
+          <p class="row-sub publish-hint">If you change these settings then select 'Update index' below and re-upload the regenerated files.</p>
+          <div class="publish-action"><button id="publish-update-index">Update index</button><span class="row-sub">Downloads fresh index.html, feed.xml and ring.json (if applicable) after changing the list/ring settings.</span></div>
+        </div>
+        <div class="publish-group">
+          <div class="publish-action"><button id="publish-share-link">Share link</button><span class="row-sub">Sends the page address via your phone's share sheet.</span></div>
+          <div class="publish-action"><button id="publish-open">Open</button><span class="row-sub">Opens the live page in your browser.</span></div>
+        </div>
+        <div class="publish-group">
+          <div class="publish-action"><button id="publish-rebuild">Rebuild files</button><span class="row-sub">Builds the page and images again, e.g. after changing the walk intro or profile.</span></div>
+          <div class="publish-action"><button id="publish-join-ring">Join the webring</button><span class="row-sub">Sends a pre-filled email asking for your site to be added.</span></div>
         </div>
         <div class="confirm-actions">
           <button id="btn-publish-published-done" class="btn-primary">Done</button>
