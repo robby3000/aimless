@@ -116,6 +116,19 @@ export function parseMyVoiceText(text) {
     .filter((block) => block.length > 0);
 }
 
+/** Longest walk intro, in characters. */
+export const WALK_INTRO_MAX = 200;
+
+/**
+ * The walker's intro paragraph, shown under the route drawing. Lives inside
+ * the .trace block so snap-layout skins keep it on the route's own slide.
+ * Whitespace collapses; empty or absent yields ''.
+ */
+export function walkIntroHtml(walk) {
+  const intro = String(walk.intro ?? '').replace(/\s+/g, ' ').trim().slice(0, WALK_INTRO_MAX);
+  return intro ? `<p class="walk-intro">${esc(intro)}</p>` : '';
+}
+
 /** Render one My Voice block: every internal line break becomes a line. */
 function myVoiceBlockHtml(block) {
   return `<div class="card-text card-haiku myvoice-text">${block.split('\n').map((l) => `<span class="haiku-line">${esc(l)}</span>`).join('')}</div>`;
@@ -245,6 +258,7 @@ export async function buildHTMLExport(walk, photos, svgTrace, skinCss = '', icon
   // Webring members chain to the hub: three static anchors baked at
   // build time, so the artifact still runs no code - the hub resolves.
   const ringNavHtml = opts.ring?.slug ? ringFooterHtml(opts.ring.slug) : '';
+  const introHtml = walkIntroHtml(walk);
 
   return `<!DOCTYPE html>
 <html lang="en">
@@ -267,7 +281,7 @@ ${embeddedCss}
     <b>${reached}</b> of ${walk.stops.length} stops reached.
   </div>
   </header>
-  <div class="trace">${svgTrace}</div>
+  <div class="trace">${svgTrace}${introHtml}</div>
   ${stopCards}
   ${myVoiceTail}
   <footer>Created with <a href="https://aimless.earth">Aimless</a>${indexLinkHtml}${feedLinkHtml}${ringNavHtml}</footer>

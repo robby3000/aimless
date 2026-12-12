@@ -216,6 +216,22 @@ test('the title block is wrapped in a header element', async () => {
   assert.ok(html.indexOf('</header>') < html.indexOf('<div class="trace">'), 'header must close before the trace');
 });
 
+test('walk intro renders escaped under the route, inside the trace block', async () => {
+  // Inside .trace so snap-layout skins keep it on the route's own slide.
+  const html = await buildHTMLExport({ ...WALK, intro: '  Rain <b>&</b>\n puddles  ' }, [], '<svg></svg>');
+  assert.ok(html.includes('<div class="trace"><svg></svg><p class="walk-intro">Rain &lt;b&gt;&amp;&lt;/b&gt; puddles</p></div>'));
+  assert.ok(!html.includes('<script'));
+});
+
+test('walk intro is omitted when empty or absent, and capped at 200 chars', async () => {
+  for (const intro of [undefined, '', '   ']) {
+    const html = await buildHTMLExport({ ...WALK, intro }, [], '<svg></svg>');
+    assert.ok(!html.includes('class="walk-intro"'), String(intro));
+  }
+  const long = await buildHTMLExport({ ...WALK, intro: 'x'.repeat(250) }, [], '<svg></svg>');
+  assert.ok(long.includes(`<p class="walk-intro">${'x'.repeat(200)}</p>`));
+});
+
 test('photos embed as plain img in a .photo-frame wrapper', async () => {
   const html = await buildHTMLExport(WALK, [{ stopSeq: 0, dataUrl: 'data:image/jpeg;base64,QUJD' }], '<svg></svg>');
   assert.ok(html.includes('<img src="data:image/jpeg;base64,QUJD" alt="photo">'));

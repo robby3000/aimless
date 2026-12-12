@@ -16,7 +16,7 @@ import { surpriseSpec } from '../surprise.js';
 import { put, get, all, byIndex, del } from '../store.js';
 import { unreachableRate } from '../proximity.js';
 import { formatKm, bounds } from '../geo.js';
-import { buildHTMLExport, downloadFile, voiceName, formatWalkDate, parseMyVoiceText, esc } from '../export.js';
+import { buildHTMLExport, downloadFile, voiceName, formatWalkDate, parseMyVoiceText, esc, walkIntroHtml, WALK_INTRO_MAX } from '../export.js';
 import { buildKmlString } from '../kml.js';
 import { SKINS, getSkin, allSkins, setImportedSkins, scopeCSS, BASE_CSS } from '../skins.js';
 import { parseSkinFile, skinFileJson } from '../skin-import.js';
@@ -548,6 +548,8 @@ const publishSteps = {
 };
 const siteInput = document.getElementById('site-address');
 const siteError = document.getElementById('site-error');
+const publishIntro = document.getElementById('publish-intro');
+const publishIntroCount = document.getElementById('publish-intro-count');
 let publishBuilt = null;   // { htmlName, imageName, htmlBlob, jpgBlob }
 
 function showPublishStep(step) {
@@ -597,9 +599,31 @@ function renderPublishConsent() {
   if (!walk) return;
   const targets = siteTargets(siteBase, nextBuildSlug(walk));
   document.getElementById('publish-url').textContent = targets.pageUrl;
+  publishIntro.value = walk.intro ?? '';
+  publishIntroCount.textContent = `${publishIntro.value.length}/${WALK_INTRO_MAX}`;
   // The ring is opt-in every build: unticked by default, honoured on rebuild.
   document.getElementById('publish-ring').checked = walk.neocities?.ring ?? false;
 }
+// The intro belongs to the walk, not the build: it saves as you type (a
+// Cancel keeps it), feeds standalone HTML exports too, and the detail
+// view behind the sheet shows it live.
+let introSaveTimer = null;
+publishIntro.addEventListener('input', () => {
+  const walk = currentDetailWalk;
+  if (!walk) return;
+  walk.intro = publishIntro.value;
+  publishIntroCount.textContent = `${publishIntro.value.length}/${WALK_INTRO_MAX}`;
+  const trace = document.querySelector('#detail-content .trace');
+  if (trace) {
+    trace.querySelector('.walk-intro')?.remove();
+    trace.insertAdjacentHTML('beforeend', walkIntroHtml(walk));
+  }
+  clearTimeout(introSaveTimer);
+  introSaveTimer = setTimeout(async () => {
+    const db = await dbPromise;
+    if (db) await put(db, 'walks', walk);
+  }, 400);
+});
 document.getElementById('publish-change-site').addEventListener('click', () => {
   siteInput.value = siteBase;
   showPublishStep('site');
@@ -1508,7 +1532,7 @@ export async function showWalkDetail(walkId) {
       <b>${reached}</b> of ${walk.stops.length} stops reached.
     </div>
     </header>
-    <div class="trace">${svg}</div>
+    <div class="trace">${svg}${walkIntroHtml(walk)}</div>
     ${stopHtml}
     ${myVoiceTail}
   `;

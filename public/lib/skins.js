@@ -68,6 +68,7 @@ h1 a { color: inherit; text-decoration: none; }
 .summary b { color: var(--fg); }
 .trace { background: var(--surface); border-radius: 12px; padding: 16px; margin-bottom: 36px; text-align: center; }
 .trace svg { max-width: 100%; height: auto; }
+.walk-intro { margin-top: 14px; font-size: 1rem; line-height: 1.6; text-align: left; overflow-wrap: break-word; }
 .stop {
   margin-bottom: 28px;
   border-bottom: 1px solid var(--rule); padding-bottom: 24px;
