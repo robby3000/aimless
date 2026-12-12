@@ -909,8 +909,7 @@ body > nav button.active {
 .info-kofi img { display: block; width: 150px; height: auto; }
 .info-version { font-size: 0.7rem; color: var(--fg-dim); text-align: center; margin-top: 32px; opacity: 0.65; cursor: pointer; }
 .link-btn { background: none; border: none; padding: 0; color: var(--fg-dim); font-size: 0.8rem; text-decoration: underline; cursor: pointer; margin-bottom: 12px; }
-.publish-contents { margin: 0 0 14px 18px; padding: 0; font-size: 0.85rem; color: var(--fg-dim); }
-.publish-contents li { margin-bottom: 2px; }
+.publish-page-note a { word-break: break-all; }
 .publish-label { display: block; font-size: 0.85rem; color: var(--fg-dim); margin-bottom: 6px; }
 .publish-count { font-size: 0.75rem; color: var(--fg-dim); text-align: right; margin-bottom: 12px; }
 .publish-files { list-style: none; margin: 0 0 14px; padding: 0; font-size: 0.85rem; }

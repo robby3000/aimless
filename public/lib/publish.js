@@ -7,13 +7,12 @@
 import { esc, formatWalkDate, voiceName, logoDataUri, iconsHeadHtml } from './export.js';
 import { BASE_CSS } from './skins.js';
 import { formatKm } from './geo.js';
-import { unreachableRate } from './proximity.js';
 
 /** Folder every published walk page lives under, at the site address. */
 export const PUBLISH_FOLDER = 'aimless';
 
-/** Tagline appended to every generated description and OG description. */
-export const OG_TAGLINE = 'Created with Aimless.earth. Go Nowhere, Somewhere.';
+/** Tagline closing every generated description. */
+const OG_TAGLINE = 'Go Nowhere. Somewhere.';
 
 const SITENAME_RE = /^[a-z0-9](?:[a-z0-9-]{0,30}[a-z0-9])?$/;
 
@@ -155,24 +154,16 @@ export function uploadSteps(base) {
 }
 
 /**
- * Short plain-text description from walk data only, mirroring the
- * keepsake header: "A walk on October 4, 2026, 3.2 km, 5 of 5 stops
- * reached. Voice of The Crow." Distance is dropped when unknown; the
- * voice sentence is dropped for myvoice, none or absent.
+ * The only walk description - OG/meta text and feed items, no user field:
+ * "#aimlesswalk October 4, 2026, 3.2 km. Voice of The Crow. Go Nowhere.
+ * Somewhere." Distance is dropped when unknown; the voice sentence is
+ * dropped for myvoice, none or absent.
  */
-export function walkDescription(walk) {
+export function defaultDescription(walk) {
   const date = walk.started ? formatWalkDate(walk.started) : 'Unknown date';
   const distance = walk.distanceM != null ? `, ${formatKm(walk.distanceM)}` : '';
-  const reached = unreachableRate(walk.stops).reached;
-  let text = `A walk on ${date}${distance}, ${reached} of ${walk.stops.length} stops reached.`;
   const voice = walk.voice === 'none' || walk.voice === 'myvoice' ? null : voiceName(walk.voice);
-  if (voice) text += ` Voice of ${voice}.`;
-  return text;
-}
-
-/** walkDescription plus the Aimless tagline - the default everywhere a description is pre-filled. */
-export function defaultDescription(walk) {
-  return `${walkDescription(walk)} ${OG_TAGLINE}`;
+  return `#aimlesswalk ${date}${distance}.${voice ? ` Voice of ${voice}.` : ''} ${OG_TAGLINE}`;
 }
 
 /**
@@ -226,7 +217,7 @@ export function publishedEntries(walks) {
       title: w.seed,
       started: w.started,
       builtAt: w.neocities.builtAt ?? w.started ?? 0,
-      description: w.neocities.description || defaultDescription(w),
+      description: defaultDescription(w),
       voice: w.voice && w.voice !== 'none' ? voiceName(w.voice) : null,
     }))
     .sort((a, b) => b.builtAt - a.builtAt);

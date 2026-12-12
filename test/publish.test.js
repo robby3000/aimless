@@ -2,7 +2,6 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
   PUBLISH_FOLDER,
-  OG_TAGLINE,
   walkSlug,
   nextBuildSlug,
   normalizeSitename,
@@ -12,7 +11,6 @@ import {
   siteBaseFromPrefs,
   siteTargets,
   uploadSteps,
-  walkDescription,
   defaultDescription,
   ogHeadHtml,
   publishedEntries,
@@ -197,43 +195,30 @@ test('uploadSteps tailors the hand-off to the host', () => {
   assert.ok(other.steps[0].includes('example.com/blog'));
 });
 
-test('walkDescription includes date, distance, reached count and voice', () => {
+test('defaultDescription is the fixed hashtag, date, distance, voice, tagline format', () => {
   assert.equal(
-    walkDescription(WALK),
-    'A walk on October 4, 2026, 3.2 km, 5 of 5 stops reached. Voice of The Crow.',
+    defaultDescription(WALK),
+    '#aimlesswalk October 4, 2026, 3.2 km. Voice of The Crow. Go Nowhere. Somewhere.',
   );
 });
 
-test('walkDescription omits distance when distanceM is null or undefined', () => {
+test('defaultDescription omits distance when distanceM is null or undefined', () => {
   for (const distanceM of [null, undefined]) {
-    const text = walkDescription({ ...WALK, distanceM });
-    assert.ok(!text.includes('km'));
-    assert.ok(text.startsWith('A walk on October 4, 2026,'));
+    assert.equal(
+      defaultDescription({ ...WALK, distanceM }),
+      '#aimlesswalk October 4, 2026. Voice of The Crow. Go Nowhere. Somewhere.',
+    );
   }
 });
 
-test('walkDescription counts only truly reached stops, not approached', () => {
-  const walk = {
-    ...WALK,
-    stops: [
-      { seq: 0, reachedAt: STARTED + 1, approached: false },
-      { seq: 1, reachedAt: STARTED + 2, approached: true },
-      { seq: 2 },
-    ],
-  };
-  assert.ok(walkDescription(walk).includes('1 of 3 stops reached.'));
-});
-
-test('walkDescription omits the voice sentence for none, myvoice and absent', () => {
+test('defaultDescription omits the voice sentence for none, myvoice and absent', () => {
   for (const voice of ['none', 'myvoice', undefined, null]) {
-    const text = walkDescription({ ...WALK, voice });
-    assert.ok(!text.includes('Voice of'), voice);
+    assert.equal(
+      defaultDescription({ ...WALK, voice }),
+      '#aimlesswalk October 4, 2026, 3.2 km. Go Nowhere. Somewhere.',
+      String(voice),
+    );
   }
-});
-
-test('defaultDescription is walkDescription plus the tagline', () => {
-  assert.equal(OG_TAGLINE, 'Created with Aimless.earth. Go Nowhere, Somewhere.');
-  assert.equal(defaultDescription(WALK), `${walkDescription(WALK)} ${OG_TAGLINE}`);
 });
 
 const OG = {
@@ -335,6 +320,14 @@ test('publishedEntries falls back to started and to defaultDescription', () => {
   const [entry] = publishedEntries([noBuilds]);
   assert.equal(entry.builtAt, STARTED);
   assert.equal(entry.description, defaultDescription(WALK));
+});
+
+test('publishedEntries ignores a legacy stored description', () => {
+  const legacy = { ...WALK, neocities: { ...PUB, description: 'old hand-written text' } };
+  const [entry] = publishedEntries([legacy]);
+  assert.equal(entry.description, defaultDescription(WALK));
+  const xml = feedXml([entry], { base: PUB.base, now: STARTED });
+  assert.ok(!xml.includes('old hand-written text'));
 });
 
 test('indexHtml is a script-free document with relative links and thumbs', () => {

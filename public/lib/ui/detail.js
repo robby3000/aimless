@@ -548,8 +548,6 @@ const publishSteps = {
 };
 const siteInput = document.getElementById('site-address');
 const siteError = document.getElementById('site-error');
-const publishDesc = document.getElementById('publish-desc');
-const publishCount = document.getElementById('publish-count');
 let publishBuilt = null;   // { htmlName, imageName, htmlBlob, jpgBlob }
 
 function showPublishStep(step) {
@@ -592,26 +590,16 @@ siteInput.addEventListener('keydown', (e) => {
   if (e.key === 'Enter') savePublishSite();
 });
 
-// Consent step: the URL, what the page contains, the editable description.
+// Consent step: the URL and the per-build choices. The description is
+// automatic (defaultDescription) - there is no user field.
 function renderPublishConsent() {
   const walk = currentDetailWalk;
   if (!walk) return;
   const targets = siteTargets(siteBase, nextBuildSlug(walk));
   document.getElementById('publish-url').textContent = targets.pageUrl;
-  const contents = document.getElementById('publish-contents');
-  contents.replaceChildren(...['Your photos', 'The route drawing', 'The words'].map((t) => {
-    const li = document.createElement('li');
-    li.textContent = t;
-    return li;
-  }));
-  publishDesc.value = walk.neocities?.description ?? defaultDescription(walk);
-  publishCount.textContent = `${publishDesc.value.length}/200`;
   // The ring is opt-in every build: unticked by default, honoured on rebuild.
   document.getElementById('publish-ring').checked = walk.neocities?.ring ?? false;
 }
-publishDesc.addEventListener('input', () => {
-  publishCount.textContent = `${publishDesc.value.length}/200`;
-});
 document.getElementById('publish-change-site').addEventListener('click', () => {
   siteInput.value = siteBase;
   showPublishStep('site');
@@ -661,8 +649,7 @@ document.getElementById('btn-publish-build').addEventListener('click', async () 
   const builds = (walk.neocities?.builds ?? 0) + 1;
   const slug = nextBuildSlug(walk);
   const targets = siteTargets(siteBase, slug);
-  let description = publishDesc.value.replace(/\s+/g, ' ').trim().slice(0, 200);
-  if (!description) description = defaultDescription(walk);
+  const description = defaultDescription(walk);
 
   // Same "rendering…" toast as the HTML export - the engine render of
   // the card photo and the keepsake takes a beat.
@@ -700,7 +687,6 @@ document.getElementById('btn-publish-build').addEventListener('click', async () 
       pageUrl: targets.pageUrl,
       imageUrl: targets.imageUrl,
       builtAt: Date.now(),
-      description,
       // New builds default to listed; a previously-built walk keeps its choice.
       indexed: walk.neocities?.indexed ?? true,
       ring: ringChecked,
@@ -746,6 +732,10 @@ document.getElementById('btn-publish-build').addEventListener('click', async () 
       return li;
     }));
     renderUploadSteps();
+    // The page address is known before upload, so show it as a live link.
+    const pageLink = document.getElementById('publish-page-link');
+    pageLink.href = targets.pageUrl;
+    pageLink.textContent = targets.pageUrl;
     showPublishStep('handoff');
   } finally {
     toastRelease();
@@ -1617,7 +1607,7 @@ async function buildCurrentDetailHTML(extraOpts = {}) {
   // extraOpts.
   const headHtml = extraOpts.headHtml ?? ogHeadHtml({
     title: currentDetailWalk.seed,
-    description: currentDetailWalk.neocities?.description || defaultDescription(currentDetailWalk),
+    description: defaultDescription(currentDetailWalk),
     ...(currentDetailWalk.neocities?.pageUrl ? {
       url: currentDetailWalk.neocities.pageUrl,
       imageUrl: currentDetailWalk.neocities.imageUrl,
