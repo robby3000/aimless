@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#062a35">
   <!-- rewritten by scripts/stamp-sw.mjs alongside the sw.js cache name;
        excluded from the fingerprint by normalization (see stamp-sw.mjs) -->
-  <meta name="aimless-build" content="aimless-v0.2.0-bc311e9e">
+  <meta name="aimless-build" content="aimless-v0.2.0-3223f5a3">
   <meta name="description" content="Follow an arrow, walk to random waypoints. At each one: a verse drawn from that exact location, and one photograph. Come back with a story.">
   <!-- Share card for aimless.earth links. og:image must be absolute:
        crawlers do not resolve relative paths, and the all-relative
@@ -817,12 +817,14 @@
         </div>
       </div>
       <div class="publish-step" id="publish-step-published" hidden>
-        <div class="publish-heading" id="publish-heading-published">Your web page</div>
+        <div class="publish-heading" id="publish-heading-published">Manage web page</div>
         <div class="publish-url" id="publish-url-published"></div>
         <button class="link-btn" id="publish-change-site-2">change site</button>
         <div class="publish-url publish-url-index" id="publish-index-url" hidden></div>
-        <p class="publish-note">Built <span id="publish-built-when"></span>. <span id="publish-ring-status" hidden>· in the webring</span><span id="publish-base-note" hidden></span></p>
-        <label class="publish-check"><input type="checkbox" id="publish-listed"> Listed on the site index</label>
+        <p class="publish-note">Built <span id="publish-built-when"></span>.<span id="publish-base-note" hidden></span></p>
+        <label class="publish-check"><input type="checkbox" id="publish-hidden"> Hide from the site index</label>
+        <label class="publish-check"><input type="checkbox" id="publish-ring-managed"> Include in the webring</label>
+        <p class="publish-note">If you change these settings then select 'Update index' below and re-upload the regenerated files.</p>
         <div class="publish-actions-col">
           <button id="publish-share-link">Share link</button>
           <button id="publish-open">Open</button>

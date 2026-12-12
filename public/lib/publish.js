@@ -292,12 +292,14 @@ ${BASE_CSS}
  * aimless/ring.json on the walker's site: the manifest the webring sync
  * fetches to learn which of this site's walks are in the ring. Returns
  * null when no published walk has neocities.ring - the file is only
- * emitted when there is something to list. Ring membership is its own
+ * emitted when there is something to list - unless `keepEmpty` is set:
+ * a site that already holds a ring.json needs an empty one to upload
+ * when its last ring walk is unticked. Ring membership is its own
  * flag, independent of the index listing. The slug is the real uploaded
  * filename (rebuild -N suffix included) and the date matches the slug's
  * local date, not UTC.
  */
-export function siteRingJson(walks) {
+export function siteRingJson(walks, { keepEmpty = false } = {}) {
   const ringWalks = walks
     .filter((w) => w.neocities?.slug && w.neocities.ring === true)
     .map((w) => {
@@ -306,7 +308,7 @@ export function siteRingJson(walks) {
       return { slug: w.neocities.slug, title: w.seed, date };
     })
     .sort((a, b) => a.slug.localeCompare(b.slug));
-  if (ringWalks.length === 0) return null;
+  if (ringWalks.length === 0 && !keepEmpty) return null;
   return `${JSON.stringify({ version: 1, walks: ringWalks }, null, 2)}\n`;
 }
 

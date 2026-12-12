@@ -450,3 +450,10 @@ test('siteRingJson is null when nothing is in the ring', () => {
   assert.equal(siteRingJson([]), null);
   assert.equal(siteRingJson([{ ...WALK, neocities: { slug: 'walk-20261004-k3f9z2', indexed: true } }]), null);
 });
+
+test('siteRingJson keepEmpty emits an empty manifest so leaving the ring can be uploaded', () => {
+  const unticked = [{ ...WALK, neocities: { slug: 'walk-20261004-k3f9z2', ring: false, indexed: true } }];
+  const manifest = JSON.parse(siteRingJson(unticked, { keepEmpty: true }));
+  assert.deepEqual(manifest, { version: 1, walks: [] });
+  assert.equal(siteRingJson(unticked), null);
+});

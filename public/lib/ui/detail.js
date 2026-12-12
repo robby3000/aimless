@@ -638,8 +638,9 @@ async function buildIndexFiles() {
   const feed = feedXml(entries, { base: siteBase });
   // The webring manifest is emitted beside the index, but only while at
   // least one published walk is ring-ticked - siteRingJson is null then,
-  // and the hand-off simply lists no ring.json.
-  const ring = siteRingJson(walks) ?? '';
+  // and the hand-off simply lists no ring.json. Once a ring.json has been
+  // handed out, an empty one follows so unticking the last walk uploads.
+  const ring = siteRingJson(walks, { keepEmpty: neocitiesRing !== '' }) ?? '';
   const unchanged = str === neocitiesIndex && feed === neocitiesFeed && ring === neocitiesRing;
   neocitiesIndex = str;
   neocitiesFeed = feed;
@@ -792,38 +793,38 @@ function renderPublishedStep() {
   indexEl.hidden = false;
   indexEl.textContent = `index: ${pub.pageUrl.replace(/[^/]*$/, '')}`;
   document.getElementById('publish-built-when').textContent = pub.builtAt ? formatWalkDate(pub.builtAt) : 'earlier';
-  document.getElementById('publish-ring-status').hidden = pub.ring !== true;
   // A build minted under a different site than the current one still points
   // at the old host - say so, since a rebuild re-targets the current site.
   const staleBase = pub.base && siteBase && pub.base !== siteBase;
   const baseNote = document.getElementById('publish-base-note');
   baseNote.hidden = !staleBase;
   if (staleBase) baseNote.textContent = ` · built for ${siteLabel(pub.base)} - rebuild for the current site`;
-  document.getElementById('publish-listed').checked = pub.indexed === true;
+  document.getElementById('publish-hidden').checked = pub.indexed !== true;
+  document.getElementById('publish-ring-managed').checked = pub.ring === true;
 }
 document.getElementById('publish-change-site-2').addEventListener('click', () => {
   siteInput.value = siteBase;
   showPublishStep('site');
 });
-// "Listed on the site index" is curation, not decoration: the index
-// file is regenerated and downloaded on the spot, because the toggle
-// means nothing until the new index.html reaches the site.
-document.getElementById('publish-listed').addEventListener('change', async (e) => {
+// The index and ring checkboxes only record state; "Update index" is the
+// one action that regenerates and downloads the site files. The page's
+// baked ring hops follow only on a full rebuild.
+async function savePublishedFlag(key, value) {
   const walk = currentDetailWalk;
   if (!walk?.neocities) return;
-  walk.neocities.indexed = e.target.checked;
+  walk.neocities[key] = value;
   const db = await dbPromise;
   if (db) await put(db, 'walks', walk);
-  const index = await buildIndexFiles();
-  downloadFile('index.html', index.blob, 'text/html');
-  setTimeout(() => downloadFile('feed.xml', index.feedBlob, 'application/xml'), 300);
-  showToast('index.html and feed.xml updated - upload them to your aimless folder');
-});
+}
+document.getElementById('publish-hidden').addEventListener('change', (e) => savePublishedFlag('indexed', !e.target.checked));
+document.getElementById('publish-ring-managed').addEventListener('change', (e) => savePublishedFlag('ring', e.target.checked));
 document.getElementById('publish-update-index').addEventListener('click', async () => {
   const index = await buildIndexFiles();
-  downloadFile('index.html', index.blob, 'text/html');
-  setTimeout(() => downloadFile('feed.xml', index.feedBlob, 'application/xml'), 300);
-  showToast(index.unchanged ? 'index and feed unchanged - nothing new to upload' : 'index.html and feed.xml downloaded');
+  const parts = [['index.html', index.blob, 'text/html'], ['feed.xml', index.feedBlob, 'application/xml']];
+  if (index.ringBlob) parts.push(['ring.json', index.ringBlob, 'application/json']);
+  parts.forEach(([name, blob, type], i) => setTimeout(() => downloadFile(name, blob, type), i * 300));
+  const names = parts.map(([name]) => name).join(', ');
+  showToast(index.unchanged ? `${names} unchanged - nothing new to upload` : `${names} downloaded - upload them to your aimless folder`);
 });
 document.getElementById('publish-share-link').addEventListener('click', sharePageLink);
 document.getElementById('publish-open').addEventListener('click', () => {
