@@ -74,9 +74,9 @@ h1 em { color: var(--trace); }
 .rail li.now a { color: var(--fg); }
 .rail a:hover { color: var(--fg); }
 
-.prose { padding: 40px 0 60px; }
+.prose { padding: 40px 0 28px; }
 .chapter { padding: 90px 0; border-bottom: 1px solid var(--rule); scroll-margin-top: 40px; }
-.chapter:last-child { border-bottom: 0; }
+.chapter:last-child { border-bottom: 0; padding-bottom: 28px; }
 h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(1.9rem, 3.2vw, 2.6rem); line-height: 1.15; margin-bottom: 26px; text-wrap: balance; }
 h3 { font-family: var(--serif); font-weight: 400; font-size: 1.35rem; line-height: 1.25; margin: 36px 0 10px; color: var(--fg); }
 .chapter > p { max-width: 36em; font-size: 1.06rem; color: var(--fg-dim); text-wrap: pretty; }
@@ -119,8 +119,6 @@ h3 { font-family: var(--serif); font-weight: 400; font-size: 1.35rem; line-heigh
 .kofi a { border-bottom: 0 !important; }
 .kofi img { width: 150px; height: auto; }
 
-.chapter > p.sig { margin-top: 40px; font-family: var(--serif); font-style: italic; font-size: 1.35rem; color: var(--fg); }
-
 /* Recent walk cards */
 .lp-recent { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin: 40px 0 0; }
 .lp-recent a { text-decoration: none; display: block; border-bottom: 0 !important; }
@@ -161,6 +159,13 @@ h3 { font-family: var(--serif); font-weight: 400; font-size: 1.35rem; line-heigh
   .lp-recent { grid-template-columns: 1fr 1fr; }
   .lp-footer { padding: 70px 32px 50px; }
 }
+@media (max-width: 600px) {
+  .lp-footer { padding: 64px 24px 44px; }
+  .lp-channels { columns: 1; }
+  .lp-channels li { padding: 9px 0; }
+  .lp-small-links { margin-top: 52px; gap: 18px 24px; }
+  .lp-small-links .lp-tag { margin-left: 0; flex-basis: 100%; }
+}
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .tr-line { stroke-dashoffset: 0; animation: none; }
@@ -172,7 +177,7 @@ h3 { font-family: var(--serif); font-weight: 400; font-size: 1.35rem; line-heigh
 
 <header class="bar">
   <a class="word" href="./"><img src="./icons/icon-00bfff.svg" alt=""><span>Aimless<span class="dot">.</span></span></a>
-  <nav><a href="./">Home</a><a class="on" href="./about.html">About</a><a href="#go">Start</a></nav>
+  <nav><a href="./">Home</a><a class="on" href="./about.html">About</a></nav>
 </header>
 
 <section class="open" id="top" data-rail>
@@ -180,7 +185,7 @@ h3 { font-family: var(--serif); font-weight: 400; font-size: 1.35rem; line-heigh
     <div>
       <h1>Gimme <em>random</em><br>locations</h1>
       <p class="lead">As a photographer I've always been fascinated by the possibilities of exploring random locations, in the spirit of <a href="https://en.wikipedia.org/wiki/Psychogeography" target="_blank" rel="noopener">psychogeography</a>. There's something liberating about not knowing where you're going and discovering new places by chance.</p>
-      <p class="lead">The exploration of random locations breaks familiar routines, but it also provides a kind of creative brief, like a challenge. This is a useful artistic tool in any environment, but especially in a city where the abundance of choices can be overwhelming.</p>
+      <p class="lead">The exploration of random locations breaks familiar routines, but it also provides a kind of creative brief, like a challenge. This is a useful artistic method in any environment, but especially in a city where the abundance of choices can be overwhelming.</p>
       <p class="lead">I wanted a way to turn these ideas into something tangible and easy to use. So I built Aimless, a little mechanism for introducing randomness into everyday life.</p>
     </div>
     <svg id="trace" viewBox="0 0 300 300" width="300" height="300" aria-label="The shape of a walk">
@@ -247,7 +252,7 @@ h3 { font-family: var(--serif); font-weight: 400; font-size: 1.35rem; line-heigh
         <p class="sub">A bespoke walking and exploration experience for your event, place or brand.</p>
         <p>What if you could turn a park, a neighbourhood, a festival or an entire city into an interactive adventure?</p>
         <p>Commission your own special edition, complete with custom visual identity, special challenges, unique voices, exclusive photographic filters, skins and location-specific experiences.</p>
-        <p>This is not a re-skin of the public app. Each commission is a bespoke build on the same technology, designed and configured around your event, location or organisation. We design it together. It starts with a conversation about your place or event, and what you want people to do, feel or find.</p>
+        <p>This is not a re-skin of the public app. Each commission is built on the same technology, then designed and configured around your event, location or organisation. We design it together. It starts with a conversation about your place or event, and what you want people to do, feel or find.</p>
         <p>Give people a reason to explore, discover and engage with their surroundings in an entirely different way.</p>
         <h3>Zero install friction</h3>
         <p>There is nothing to install: guests scan a code and start walking. No app store, no account, no signup drop-off, so more people take part.</p>
@@ -273,7 +278,6 @@ h3 { font-family: var(--serif); font-weight: 400; font-size: 1.35rem; line-heigh
         <p>Aimless is a website that installs like an app. It's free. On your phone, open aimless.earth in Safari on iPhone or Chrome on Android, then add it to your home screen: it gets its own icon and runs full screen. Installing it also keeps your walk archive safer from being cleared by the browser or phone operating system.</p>
         <p>If you take a walk, share the artifact you create. Use #aimlesswalk anywhere you share to help other wanderers find your discoveries too. Aimless makes it very easy to build an archive of your walks. Your archive can be a website or you can share walks privately.</p>
         <p>You don't need a plan or a destination, you don't even need a reason.</p>
-        <p class="sig">Go nowhere. Somewhere.</p>
       </section>
 
     </div>
