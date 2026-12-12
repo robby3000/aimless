@@ -606,8 +606,6 @@ function renderPublishConsent() {
   }));
   publishDesc.value = walk.neocities?.description ?? defaultDescription(walk);
   publishCount.textContent = `${publishDesc.value.length}/200`;
-  // New builds default to listed; a previously-built walk keeps its choice.
-  document.getElementById('publish-indexed').checked = walk.neocities?.indexed ?? true;
   // The ring is opt-in every build: unticked by default, honoured on rebuild.
   document.getElementById('publish-ring').checked = walk.neocities?.ring ?? false;
 }
@@ -702,7 +700,8 @@ document.getElementById('btn-publish-build').addEventListener('click', async () 
       imageUrl: targets.imageUrl,
       builtAt: Date.now(),
       description,
-      indexed: document.getElementById('publish-indexed').checked,
+      // New builds default to listed; a previously-built walk keeps its choice.
+      indexed: walk.neocities?.indexed ?? true,
       ring: ringChecked,
     };
     currentDetailWalk = walk;
