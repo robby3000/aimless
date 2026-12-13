@@ -1816,17 +1816,21 @@ async function drawCard(ctx, w, h, walk, photo, card) {   // photo: { dataUrl?, 
   return onPhoto;
 }
 
-// The attribution mark, bottom right in the skin's card typeface: white
-// with a soft shadow over a photo, the skin's ink on a bare card.
-// Always on (cardMark); the export-sheet opt-out is gone.
-const MARK_TEXT = 'www.aimless.earth';
+// The attribution mark, bottom right: the aimless.earth wordmark in
+// monospace with open letter-spacing, matching the artifact header. White
+// with a soft shadow over a photo, the skin's ink on a bare card. Always
+// on (cardMark); the export-sheet opt-out is gone. The spacing is laid
+// out glyph by glyph rather than via ctx.letterSpacing, which older iOS
+// Safari ignores - the mark must look the same on every device.
+const MARK_TEXT = 'aimless.earth';
+const MARK_FONT = "ui-monospace, 'SF Mono', Menlo, Consolas, monospace";
 function drawMark(ctx, w, h, card, onPhoto) {
   const size = Math.round(Math.max(w, h) * 0.022);
   const pad = Math.round(size * 1.1);
-  const family = card.font.replace(/^.*?\d+px\s*/, '') || 'sans-serif';
+  const spacing = size * 0.12;
   ctx.save();
-  ctx.font = `400 ${size}px ${family}`;
-  ctx.textAlign = 'right';
+  ctx.font = `400 ${size}px ${MARK_FONT}`;
+  ctx.textAlign = 'left';
   ctx.textBaseline = 'alphabetic';
   ctx.globalAlpha = 0.85;
   if (onPhoto) {
@@ -1834,7 +1838,13 @@ function drawMark(ctx, w, h, card, onPhoto) {
     ctx.shadowBlur = size * 0.4;
   }
   ctx.fillStyle = onPhoto ? '#FFFFFF' : card.fg;
-  ctx.fillText(MARK_TEXT, w - pad, h - pad);
+  const glyphs = [...MARK_TEXT];
+  const widths = glyphs.map((g) => ctx.measureText(g).width);
+  let x = w - pad - (widths.reduce((a, b) => a + b, 0) + spacing * (glyphs.length - 1));
+  glyphs.forEach((g, i) => {
+    ctx.fillText(g, x, h - pad);
+    x += widths[i] + spacing;
+  });
   ctx.restore();
 }
 
