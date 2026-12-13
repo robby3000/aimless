@@ -16,7 +16,7 @@ import { surpriseSpec } from '../surprise.js';
 import { put, get, all, byIndex, del } from '../store.js';
 import { unreachableRate } from '../proximity.js';
 import { formatKm, bounds } from '../geo.js';
-import { buildHTMLExport, downloadFile, voiceName, formatWalkDate, parseMyVoiceText, esc, walkIntroHtml, WALK_INTRO_MAX, creatorHtml } from '../export.js';
+import { buildHTMLExport, downloadFile, voiceName, formatWalkDate, parseMyVoiceText, esc, walkIntroHtml, WALK_INTRO_MAX, creatorHtml, brandHeaderHtml } from '../export.js';
 import { buildKmlString } from '../kml.js';
 import { SKINS, getSkin, allSkins, setImportedSkins, scopeCSS, BASE_CSS } from '../skins.js';
 import { parseSkinFile, skinFileJson } from '../skin-import.js';
@@ -636,13 +636,19 @@ function renderProfileSummary() {
   const parts = [p.name, p.bio && 'about line', p.links.length && `${p.links.length} link${p.links.length === 1 ? '' : 's'}`].filter(Boolean);
   document.getElementById('publish-profile-summary').textContent = parts.length ? parts.join(', ') : 'Nothing added yet.';
 }
-// The detail view mirrors the artifact: its creator block follows the
-// profile and the walk's include switches without a full re-render.
+// The detail view mirrors the artifact: its display-name heading and
+// creator block follow the profile and the walk's include switches
+// without a full re-render.
 function refreshCreatorBlock() {
   const content = document.getElementById('detail-content');
   if (!currentDetailWalk || !content) return;
   content.querySelector(':scope > .creator')?.remove();
   content.insertAdjacentHTML('beforeend', creatorHtml(getProfile(), currentDetailWalk.profileInclude));
+  const header = content.querySelector(':scope > header');
+  if (header) {
+    header.querySelectorAll(':scope > .wordmark, :scope > h1').forEach((el) => el.remove());
+    header.insertAdjacentHTML('afterbegin', brandHeaderHtml(getProfile().name, { link: false }));
+  }
 }
 async function saveProfileInclude() {
   const walk = currentDetailWalk;
@@ -684,6 +690,7 @@ async function buildIndexFiles() {
   const entries = publishedEntries(walks);
   const str = indexHtml(entries, {
     subtitle: `walks on ${siteLabel(siteBase)}`,
+    name: getProfile().name,
   });
   const feed = feedXml(entries, { base: siteBase });
   // The webring manifest is emitted beside the index, but only while at
@@ -1562,7 +1569,7 @@ export async function showWalkDetail(walkId) {
 
   document.getElementById('detail-content').innerHTML = `
     <header>
-    <h1>Aimless</h1>
+    ${brandHeaderHtml(getProfile().name, { link: false })}
     <div class="seed">${walk.seed}</div>
     ${voice ? `<div class="walk-voice">Voice of ${voice}</div>` : ''}
     <div class="date">${date}${distance}</div>

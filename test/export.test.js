@@ -142,17 +142,19 @@ test('the footer no longer says "self-contained"', async () => {
   assert.ok(!html.includes('self-contained'));
 });
 
-test('the header logo and title link to aimless.earth', async () => {
+test('the header opens with the aimless wordmark linking to aimless.earth, no logo', async () => {
   const html = await buildHTMLExport(WALK, [], '<svg></svg>');
-  assert.ok(html.includes('<a class="app-link" href="https://aimless.earth">'));
-  assert.ok(html.includes('data:image/svg+xml'));
+  const head = html.slice(html.indexOf('<header>'), html.indexOf('</header>'));
+  assert.ok(head.startsWith('<header>\n  <a class="wordmark" href="https://aimless.earth">aimless</a>'));
+  assert.ok(!html.includes('data:image/svg+xml'), 'the sigil image is gone');
+  assert.ok(!head.includes('<h1>'), 'no display name, no heading');
 });
 
-test('the icon argument selects the logo variant', async () => {
-  const dark = await buildHTMLExport(WALK, [], '<svg></svg>', '', 'dark');
-  const light = await buildHTMLExport(WALK, [], '<svg></svg>', '', 'light');
-  assert.ok(dark.includes(encodeURIComponent('#666')));
-  assert.ok(light.includes(encodeURIComponent('#eeeeee')));
+test('the display name is the header h1, escaped, under the wordmark', async () => {
+  const html = await buildHTMLExport(WALK, [], '<svg></svg>', '', 'sky', { profile: { name: 'Rob <S>' } });
+  const head = html.slice(html.indexOf('<header>'), html.indexOf('</header>'));
+  assert.ok(head.includes('aimless</a>\n  <h1>Rob &lt;S&gt;</h1>'));
+  assert.ok(head.indexOf('<h1>') < head.indexOf('class="seed"'));
 });
 
 test('inner stops render glyph and title without "Hexagram" or the number', async () => {
@@ -210,9 +212,9 @@ test('every photo frame emits a .zoom-open/.zoom-shut radio pair', async () => {
 test('the title block is wrapped in a header element', async () => {
   // Layout families (Chapters, Carousel) snap the whole header as one
   // screen, so the loose title elements need a shared wrapper.
-  const html = await buildHTMLExport(WALK, [], '<svg></svg>');
+  const html = await buildHTMLExport(WALK, [], '<svg></svg>', '', 'sky', { profile: { name: 'Rob' } });
   const head = html.slice(html.indexOf('<header>'), html.indexOf('</header>'));
-  assert.ok(head.includes('<h1>') && head.includes('class="seed"') && head.includes('class="summary"'));
+  assert.ok(head.includes('class="wordmark"') && head.includes('<h1>') && head.includes('class="seed"') && head.includes('class="summary"'));
   assert.ok(html.indexOf('</header>') < html.indexOf('<div class="trace">'), 'header must close before the trace');
 });
 

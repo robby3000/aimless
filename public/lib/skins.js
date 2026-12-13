@@ -27,8 +27,9 @@
 // Two things a skin cannot style with CSS are carried as data instead:
 //   card  - palette + font for the share-card canvas
 //   trace - colours for the trace SVG (its fills/strokes are attributes)
-//   icon  - which transparent logo variant ('light' | 'dark' | 'sky') the
-//           HTML export embeds, chosen for contrast against the skin's bg
+//   icon  - a logo variant ('light' | 'dark' | 'sky'). Exports no longer
+//           draw a logo (the wordmark replaced it); the field stays part
+//           of the skin record format.
 
 /**
  * Base walk-result styles. The HTML export embeds this verbatim; the in-app
@@ -123,10 +124,9 @@ footer a { color: inherit; }
 /* Webring nav on published artifacts: a quiet row inside the footer, so
    it inherits each skin's dim footer styling. */
 .ring { display: flex; justify-content: center; flex-wrap: wrap; gap: 4px 16px; margin-top: 10px; }
-.app-icon { width: 44px; height: 44px; vertical-align: -8px; margin-right: 6px; }
-/* Skins restyle photos via the bare img selector; the app icon must keep
-   its own look, so pin it back with a more specific rule. */
-img.app-icon { border: none; outline: none; box-shadow: none; transform: none; filter: none; padding: 0; background: none; }
+/* The small lowercase wordmark that opens every page, above the creator's
+   display name (h1). Quiet by design: the walk and the walker lead. */
+.wordmark { display: block; width: fit-content; margin: 0 auto 20px; font-family: var(--mono-font); font-size: 1rem; letter-spacing: 0.12em; text-transform: lowercase; color: var(--fg-dim); text-decoration: none; }
 `;
 
 /** Print overrides for the HTML export (white paper, light badges). */

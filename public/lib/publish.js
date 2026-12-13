@@ -4,7 +4,8 @@
 // site index page and its RSS feed.
 // Pure: takes data, returns strings. No DOM, no storage.
 
-import { esc, formatWalkDate, voiceName, logoDataUri, iconsHeadHtml } from './export.js';
+import { esc, formatWalkDate, voiceName, iconsHeadHtml, brandHeaderHtml } from './export.js';
+import { cleanProfile } from './profile.js';
 import { BASE_CSS } from './skins.js';
 import { formatKm } from './geo.js';
 
@@ -243,13 +244,15 @@ export function indexHtml(entries, opts = {}) {
   const body = entries.length
     ? `<div class="idx-list">${items}\n  </div>`
     : '<p class="idx-empty">No walks yet.</p>';
+  const name = cleanProfile({ name: opts.name }).name;
+  const pageTitle = opts.title || (name ? `${name} - Aimless walks` : 'Aimless walks');
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>${esc(opts.title || 'Aimless walks')}</title>
-<link rel="alternate" type="application/rss+xml" href="feed.xml" title="${esc(opts.title || 'Aimless walks')} RSS">
+<title>${esc(pageTitle)}</title>
+<link rel="alternate" type="application/rss+xml" href="feed.xml" title="${esc(pageTitle)} RSS">
 ${iconsHeadHtml()}
 <style>
 ${BASE_CSS}
@@ -262,7 +265,7 @@ ${BASE_CSS}
 </style>
 </head>
 <body>
-  <h1><a class="app-link" href="https://aimless.earth"><img class="app-icon" src="${logoDataUri(opts.icon || 'sky')}" alt="">Aimless</a></h1>
+  ${brandHeaderHtml(opts.name)}
   <div class="seed">${esc(opts.subtitle || 'walks')}</div>
   ${body}
   <footer>Created with <a href="https://aimless.earth">Aimless</a>. Go Nowhere, Somewhere.</footer>

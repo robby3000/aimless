@@ -353,6 +353,16 @@ test('indexHtml head carries the app icon link tags', () => {
   assert.ok(html.includes('<link rel="apple-touch-icon" href="data:image/png;base64,'));
 });
 
+test('indexHtml header matches walk pages: wordmark, then the display name as h1', () => {
+  const named = indexHtml([], { name: 'Rob & co', subtitle: 'walks on rob.neocities.org' });
+  assert.ok(named.includes('<a class="wordmark" href="https://aimless.earth">aimless</a>\n  <h1>Rob &amp; co</h1>'));
+  assert.ok(named.includes('<title>Rob &amp; co - Aimless walks</title>'));
+  assert.ok(!named.includes('data:image/svg+xml'), 'no sigil');
+  const plain = indexHtml([]);
+  assert.ok(plain.includes('class="wordmark"') && !plain.includes('<h1>'));
+  assert.ok(plain.includes('<title>Aimless walks</title>'));
+});
+
 test('indexHtml renders an empty state with no entries', () => {
   const html = indexHtml([]);
   assert.ok(html.includes('No walks yet.'));

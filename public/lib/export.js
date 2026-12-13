@@ -23,20 +23,6 @@ function stripFilterDeclarations(css) {
 }
 
 /**
- * The transparent monochrome app icons (public/icons/icon-*.svg), inlined
- * into exports as data URIs so the keepsake needs no network. Each skin
- * picks the variant with the best contrast against its background
- * (skin.icon): 'light' for dark backgrounds, 'dark' for light ones, 'sky'
- * where the blue suits the palette.
- */
-export const LOGO_SVGS = {
-  light: `<svg version="1.2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 648 648" width="648" height="648"><style>.a{fill:#eeeeee}</style><path fill-rule="evenodd" class="a" d="m186.4 339.5l40.8 10.6-4.4 16.8-40.8-10.6z"/><path fill-rule="evenodd" class="a" d="m208.4 428.8l26.5-32.9 13.5 10.9-26.5 32.9z"/><path fill-rule="evenodd" class="a" d="m311.9 300.2l26.4-32.9 13.6 10.9-26.4 32.9z"/><path fill-rule="evenodd" class="a" d="m363.8 235.7l26.5-32.9 13.5 10.9-26.5 32.9z"/><path fill-rule="evenodd" class="a" d="m467.3 230.4l16.2 38.9-16 6.7-16.2-38.9z"/><path fill-rule="evenodd" class="a" d="m498.9 306.5l16.1 39-16.1 6.6-16.1-39z"/><path fill-rule="evenodd" class="a" d="m346.8 379.9l41 10.1-4.2 16.9-41-10.1z"/><path fill-rule="evenodd" class="a" d="m426.7 399.8l40.9 10.3-4.3 16.9-40.9-10.3z"/><path fill-rule="evenodd" class="a" d="m286.7 332.1h2l11.3 10.2-16.4 21 24.5 6-4.1 16.3-4.1-1-36.8-9.1 2.1-7.1-4.1-4.9z"/><path fill-rule="evenodd" class="a" d="m108 392c-37.6 0-68-30.4-68-68 0-37.6 30.4-68 68-68 37.6 0 68 30.4 68 68 0 37.6-30.4 68-68 68z"/><path fill-rule="evenodd" class="a" d="m432 230c-37.6 0-68-30.4-68-68 0-37.6 30.4-68 68-68 37.6 0 68 30.4 68 68 0 37.6-30.4 68-68 68z"/><path fill-rule="evenodd" class="a" d="m540 500c-37.6 0-68-30.4-68-68 0-37.6 30.4-68 68-68 37.6 0 68 30.4 68 68 0 37.6-30.4 68-68 68z"/><path fill-rule="evenodd" class="a" d="m162 554c-37.6 0-68-30.4-68-68 0-37.6 30.4-68 68-68 37.6 0 68 30.4 68 68 0 37.6-30.4 68-68 68z"/></svg>`,
-  dark: `<svg version="1.2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 648 648" width="648" height="648"><style>.a{fill:#666}</style><path fill-rule="evenodd" class="a" d="m186.4 339.5l40.8 10.6-4.4 16.8-40.8-10.6z"/><path fill-rule="evenodd" class="a" d="m208.4 428.8l26.5-32.9 13.5 10.9-26.5 32.9z"/><path fill-rule="evenodd" class="a" d="m311.9 300.2l26.4-32.9 13.6 10.9-26.4 32.9z"/><path fill-rule="evenodd" class="a" d="m363.8 235.7l26.5-32.9 13.5 10.9-26.5 32.9z"/><path fill-rule="evenodd" class="a" d="m467.3 230.4l16.2 38.9-16 6.7-16.2-38.9z"/><path fill-rule="evenodd" class="a" d="m498.9 306.5l16.1 39-16.1 6.6-16.1-39z"/><path fill-rule="evenodd" class="a" d="m346.8 379.9l41 10.1-4.2 16.9-41-10.1z"/><path fill-rule="evenodd" class="a" d="m426.7 399.8l40.9 10.3-4.3 16.9-40.9-10.3z"/><path fill-rule="evenodd" class="a" d="m286.7 332.1h2l11.3 10.2-16.4 21 24.5 6-4.1 16.3-4.1-1-36.8-9.1 2.1-7.1-4.1-4.9z"/><path fill-rule="evenodd" class="a" d="m108 392c-37.6 0-68-30.4-68-68 0-37.6 30.4-68 68-68 37.6 0 68 30.4 68 68 0 37.6-30.4 68-68 68z"/><path fill-rule="evenodd" class="a" d="m432 230c-37.6 0-68-30.4-68-68 0-37.6 30.4-68 68-68 37.6 0 68 30.4 68 68 0 37.6-30.4 68-68 68z"/><path fill-rule="evenodd" class="a" d="m540 500c-37.6 0-68-30.4-68-68 0-37.6 30.4-68 68-68 37.6 0 68 30.4 68 68 0 37.6-30.4 68-68 68z"/><path fill-rule="evenodd" class="a" d="m162 554c-37.6 0-68-30.4-68-68 0-37.6 30.4-68 68-68 37.6 0 68 30.4 68 68 0 37.6-30.4 68-68 68z"/></svg>`,
-  sky: `<svg version="1.2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 648 648" width="648" height="648"><style>.a{fill:#00bfff}</style><path fill-rule="evenodd" class="a" d="m186.4 339.5l40.8 10.6-4.4 16.8-40.8-10.6z"/><path fill-rule="evenodd" class="a" d="m208.4 428.8l26.5-32.9 13.5 10.9-26.5 32.9z"/><path fill-rule="evenodd" class="a" d="m311.9 300.2l26.4-32.9 13.6 10.9-26.4 32.9z"/><path fill-rule="evenodd" class="a" d="m363.8 235.7l26.5-32.9 13.5 10.9-26.5 32.9z"/><path fill-rule="evenodd" class="a" d="m467.3 230.4l16.2 38.9-16 6.7-16.2-38.9z"/><path fill-rule="evenodd" class="a" d="m498.9 306.5l16.1 39-16.1 6.6-16.1-39z"/><path fill-rule="evenodd" class="a" d="m346.8 379.9l41 10.1-4.2 16.9-41-10.1z"/><path fill-rule="evenodd" class="a" d="m426.7 399.8l40.9 10.3-4.3 16.9-40.9-10.3z"/><path fill-rule="evenodd" class="a" d="m286.7 332.1h2l11.3 10.2-16.4 21 24.5 6-4.1 16.3-4.1-1-36.8-9.1 2.1-7.1-4.1-4.9z"/><path fill-rule="evenodd" class="a" d="m108 392c-37.6 0-68-30.4-68-68 0-37.6 30.4-68 68-68 37.6 0 68 30.4 68 68 0 37.6-30.4 68-68 68z"/><path fill-rule="evenodd" class="a" d="m432 230c-37.6 0-68-30.4-68-68 0-37.6 30.4-68 68-68 37.6 0 68 30.4 68 68 0 37.6-30.4 68-68 68z"/><path fill-rule="evenodd" class="a" d="m540 500c-37.6 0-68-30.4-68-68 0-37.6 30.4-68 68-68 37.6 0 68 30.4 68 68 0 37.6-30.4 68-68 68z"/><path fill-rule="evenodd" class="a" d="m162 554c-37.6 0-68-30.4-68-68 0-37.6 30.4-68 68-68 37.6 0 68 30.4 68 68 0 37.6-30.4 68-68 68z"/></svg>`,
-};
-
-
-/**
  * The app favicon and touch icon, inlined as PNG data URIs so exported
  * artifacts carry the Aimless icons with no extra files. Emitted into
  * every generated document head by iconsHeadHtml().
@@ -54,11 +40,6 @@ export function iconsHeadHtml() {
     `<link rel="icon" href="${ICON_DATA_URIS.favicon32}" type="image/png" sizes="32x32">`,
     `<link rel="apple-touch-icon" href="${ICON_DATA_URIS.appleTouch}">`,
   ].join('\n');
-}
-
-export function logoDataUri(variant = 'sky') {
-  const svg = LOGO_SVGS[variant] || LOGO_SVGS.sky;
-  return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
 }
 
 /** Display names for the voice slugs stored on walk records. */
@@ -117,6 +98,20 @@ export function parseMyVoiceText(text) {
     .filter((block) => block.length > 0);
 }
 
+/**
+ * Top of every generated page: the small lowercase `aimless` wordmark,
+ * then the creator's display name as the h1 when one is set. `link: false`
+ * renders the wordmark as plain text (the in-app view, where a link would
+ * open inside the PWA window with no way back).
+ */
+export function brandHeaderHtml(name, { link = true } = {}) {
+  const wordmark = link
+    ? '<a class="wordmark" href="https://aimless.earth">aimless</a>'
+    : '<span class="wordmark">aimless</span>';
+  const clean = cleanProfile({ name }).name;
+  return clean ? `${wordmark}\n  <h1>${esc(clean)}</h1>` : wordmark;
+}
+
 /** Longest walk intro, in characters. */
 export const WALK_INTRO_MAX = 200;
 
@@ -168,8 +163,9 @@ function myVoiceBlockHtml(block) {
  * @param {string} svgTrace  Pre-rendered SVG string of the trace.
  * @param {string} [skinCss]  Optional skin CSS fragment (lib/skins.js),
  *   embedded after the base styles. CSS only - no scripts, ever.
- * @param {string} [icon]  Logo variant ('light' | 'dark' | 'sky') - the
- *   active skin's `icon` field, chosen for contrast against its background.
+ * @param {string} [icon]  The active skin's `icon` field. Unused since the
+ *   wordmark header replaced the logo; kept so the signature and the skin
+ *   record format stay stable.
  * @param {object} [opts]  Options: `indexHref` links the walk's index
  *   from the footer (when the owner's site has an aimless folder to
  *   point at); `feedHref` adds the site's RSS feed link
@@ -300,7 +296,7 @@ ${embeddedCss}
 </head>
 <body>
   <header>
-  <h1><a class="app-link" href="https://aimless.earth"><img class="app-icon" src="${logoDataUri(icon)}" alt="">Aimless</a></h1>
+  ${brandHeaderHtml(opts.profile?.name)}
   <div class="seed">${walk.seed}</div>
   ${voice ? `<div class="walk-voice">Voice of ${voice}</div>` : ''}
   <div class="date">${date}${distance}</div>
