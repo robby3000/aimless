@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#062a35">
   <!-- rewritten by scripts/stamp-sw.mjs alongside the sw.js cache name;
        excluded from the fingerprint by normalization (see stamp-sw.mjs) -->
-  <meta name="aimless-build" content="aimless-v0.2.0-762233d1">
+  <meta name="aimless-build" content="aimless-v0.2.0-81ab3350">
   <meta name="description" content="Follow an arrow, walk to random waypoints. At each one: a verse drawn from that exact location, and one photograph. Come back with a story.">
   <!-- Share card for aimless.earth links. og:image must be absolute:
        crawlers do not resolve relative paths, and the all-relative
@@ -458,6 +458,7 @@
   <!-- Archive screen -->
   <section id="screen-archive" class="screen">
     <div class="archive-toolbar">
+      <button id="btn-profile" type="button">Creator profile</button>
       <button id="btn-backup" type="button">Back up</button>
       <button id="btn-restore" type="button">Restore</button>
     </div>
@@ -738,6 +739,11 @@
       <span class="row-ico">&#10005;</span>
       <span class="row-text"><span class="row-title">Remove text</span><span class="row-sub">Detach the imported text from this walk</span></span>
     </button>
+    <div class="sheet-heading">Profile</div>
+    <button class="sheet-row" data-export="profile">
+      <span class="row-ico">@</span>
+      <span class="row-text"><span class="row-title">Creator profile</span><span class="row-sub">Your name, about line and links for your walk pages</span></span>
+    </button>
   </div>
   <input type="file" id="myvoice-file" accept=".txt,text/plain" hidden>
   <input type="file" id="backup-file" accept=".json,application/json" hidden>
@@ -803,10 +809,10 @@
           </div>
         </div>
         <div class="publish-group">
-          <div class="publish-row">
-            <span class="row-title">Site index</span>
-            <span class="row-sub">Your site index shows all your published walks with their share images. <a href="https://aimlessearth.neocities.org/aimless/" target="_blank" rel="noopener">See an example</a></span>
-          </div>
+          <div class="publish-row"><span class="row-title">Creator profile</span><span class="row-sub">Your name, about line and links. Changes apply to future builds.</span></div>
+          <div class="publish-action"><button id="publish-edit-profile">Edit profile</button><span class="row-sub" id="publish-profile-summary"></span></div>
+          <label class="publish-row publish-row-check"><input type="checkbox" id="publish-include-bio"><span class="row-title">Include your about line</span></label>
+          <label class="publish-row publish-row-check"><input type="checkbox" id="publish-include-links"><span class="row-title">Include your Elsewhere links</span></label>
         </div>
         <div class="publish-group">
           <label class="publish-row publish-row-check">
@@ -858,6 +864,35 @@
     </div>
   </div>
 
+  <!-- Creator profile dialog (stacks above the publish dialog) -->
+  <div id="profile-overlay" hidden>
+    <div id="profile-box" role="dialog" aria-modal="true" aria-labelledby="profile-heading">
+      <div class="publish-heading" id="profile-heading">Creator profile</div>
+      <p class="row-sub profile-intro">Shown on your walk pages. Changes apply to future builds.</p>
+      <div class="publish-group">
+        <label class="publish-row" for="profile-name"><span class="row-title">Display name</span><span class="row-sub">The heading at the top of your walk pages.</span></label>
+        <input id="profile-name" type="text" maxlength="40" autocomplete="off" spellcheck="false">
+      </div>
+      <div class="publish-group">
+        <label class="publish-row" for="profile-bio"><span class="row-title">About</span><span class="row-sub">A short line under your walk.</span></label>
+        <div class="publish-field">
+          <textarea id="profile-bio" rows="3" maxlength="140"></textarea>
+          <div class="publish-count" id="profile-bio-count">0/140</div>
+        </div>
+      </div>
+      <div class="publish-group">
+        <div class="publish-row"><span class="row-title">Elsewhere links</span><span class="row-sub">Up to 10 links to your other places online.</span></div>
+        <div class="profile-links" id="profile-links"></div>
+        <button class="profile-add" id="profile-add-link" type="button">Add link</button>
+        <div class="publish-error" id="profile-error" hidden>Each link needs a label and a valid web address.</div>
+      </div>
+      <div class="confirm-actions">
+        <button id="btn-profile-cancel">Cancel</button>
+        <button id="btn-profile-save" class="btn-primary">Save</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Hint: long-press selects photos for per-photo filters. Shows on every
        walk-detail open until "do not show again" is checked. -->
   <div id="photo-hint-overlay" hidden>
@@ -881,6 +916,7 @@
     import { traceSVG } from './lib/markup.js';
     import { askConfirm, askText } from './lib/ui/modals.js';
     import * as detail from './lib/ui/detail.js';
+    import * as profileUI from './lib/ui/profile.js';
     import { isIOS, isInAppBrowser, isStandalone } from './lib/platform.js';
     import { buildHexIndex, innerCard } from './lib/inner.js';
     import { oracleCard } from './lib/oracle.js';
@@ -1172,6 +1208,7 @@
       const savedVoice = prefs.voice === 'none' ? 'myvoice' : (prefs.voice ?? DEFAULT_PREFS.voice);
       wheelVoice.setValue(savedVoice);
 
+      profileUI.loadProfilePrefs(prefs);
       await detail.loadDetailPrefs(prefs);
       return prefs;
     }
@@ -1184,10 +1221,13 @@
         budgetMin: parseInt(elBudget.value, 10),
         voice: elVoice.value,
         ...detail.detailPrefValues(),
+        ...profileUI.profilePrefValues(),
       });
     }
 
     detail.initDetail({ dbPromise, showScreen, showToast, savePrefs, toastHold, toastRelease });
+    profileUI.initProfile({ savePrefs, showToast });
+    document.getElementById('btn-profile').addEventListener('click', profileUI.openProfile);
     loadPrefs();
 
     // --- Voice loading ---

@@ -415,6 +415,7 @@ button:disabled { opacity: 0.4; cursor: not-allowed; }
   padding: 8px 14px;
   font-size: 0.85rem;
 }
+.archive-toolbar #btn-profile { margin-right: auto; }
 .archive-empty {
   flex: 1;
   display: flex;
@@ -852,7 +853,7 @@ body > nav button.active {
 #toast[hidden] { display: none; }
 
 /* --- Confirm dialog (destructive actions) + filename + publish dialogs --- */
-#confirm-overlay, #filename-overlay, #photo-hint-overlay, #publish-overlay {
+#confirm-overlay, #filename-overlay, #photo-hint-overlay, #publish-overlay, #profile-overlay {
   position: fixed;
   inset: 0;
   background: rgba(0, 0, 0, 0.55);
@@ -867,8 +868,8 @@ body > nav button.active {
   padding: 15vh 24px 24px;
   padding-top: 15svh;
 }
-#confirm-overlay[hidden], #filename-overlay[hidden], #photo-hint-overlay[hidden], #publish-overlay[hidden] { display: none; }
-#confirm-box, #filename-box, #photo-hint-box, #publish-box {
+#confirm-overlay[hidden], #filename-overlay[hidden], #photo-hint-overlay[hidden], #publish-overlay[hidden], #profile-overlay[hidden] { display: none; }
+#confirm-box, #filename-box, #photo-hint-box, #publish-box, #profile-box {
   background: var(--surface);
   border: 1px solid var(--surface-2);
   border-radius: 12px;
@@ -877,10 +878,10 @@ body > nav button.active {
   width: 100%;
   box-shadow: 0 8px 32px rgba(0,0,0,0.5);
 }
-#publish-box { max-width: 380px; max-height: calc(85vh - 24px); max-height: calc(85svh - 24px); overflow-y: auto; }
+#publish-box, #profile-box { max-width: 380px; max-height: calc(85vh - 24px); max-height: calc(85svh - 24px); overflow-y: auto; }
 #confirm-text, #photo-hint-text { margin-bottom: 16px; font-size: 0.95rem; }
 #filename-label { margin-bottom: 10px; font-size: 0.95rem; }
-#filename-input, #site-address, #publish-intro {
+#filename-input, #site-address, #publish-intro, #profile-name, #profile-bio, .profile-link input {
   width: 100%;
   box-sizing: border-box;
   margin-bottom: 16px;
@@ -891,8 +892,9 @@ body > nav button.active {
   border-radius: var(--radius);
   font: inherit;
 }
-#filename-input:focus, #site-address:focus, #publish-intro:focus { border-color: var(--accent); outline: none; }
-#publish-intro { resize: vertical; margin-bottom: 4px; font-size: 0.9rem; line-height: 1.4; }
+#filename-input:focus, #site-address:focus, #publish-intro:focus, #profile-name:focus, #profile-bio:focus, .profile-link input:focus { border-color: var(--accent); outline: none; }
+#publish-intro, #profile-bio { resize: vertical; margin-bottom: 4px; font-size: 0.9rem; line-height: 1.4; }
+#profile-name { margin-bottom: 0; }
 .publish-heading { font-size: 0.95rem; font-weight: 600; margin-bottom: 12px; }
 .publish-site-row { display: flex; align-items: center; gap: 6px; margin-bottom: 12px; }
 .publish-site-row #site-address { flex: 1; margin-bottom: 0; }
@@ -931,8 +933,22 @@ body > nav button.active {
 .publish-row { display: flex; flex-direction: column; gap: 2px; font-size: 0.9rem; }
 .publish-group > label.publish-row + .publish-field { margin-top: -6px; }
 .publish-row .row-title { font-weight: 500; color: var(--fg); }
-#publish-box .row-sub { font-size: 0.78rem; color: var(--fg-dim); line-height: 1.4; margin: 0; }
+#publish-box .row-sub, #profile-box .row-sub { font-size: 0.78rem; color: var(--fg-dim); line-height: 1.4; margin: 0; }
 #publish-box .row-sub a { color: var(--accent); }
+/* Creator profile dialog: each Elsewhere link is a label + address pair
+   with its own move/remove tools; invalid pairs are outlined on Save. */
+#profile-box .profile-intro { margin: -6px 0 12px; }
+.profile-links { display: flex; flex-direction: column; gap: 10px; }
+.profile-links:empty { display: none; }
+.profile-link { display: flex; gap: 8px; align-items: stretch; }
+.profile-link-fields { flex: 1; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.profile-link input { margin-bottom: 0; padding: 8px 10px; font-size: 0.9rem; }
+.profile-link input.invalid { border-color: var(--danger); }
+.profile-link-tools { display: flex; flex-direction: column; justify-content: space-between; gap: 2px; }
+.profile-link-tools button { width: 32px; flex: 1; padding: 0; font-size: 0.9rem; line-height: 1; color: var(--fg-dim); }
+.profile-add { align-self: flex-start; padding: 8px 14px; font-size: 0.85rem; }
+.profile-add[hidden] { display: none; }
+#profile-error { margin: 0; }
 .publish-row-check { flex-direction: row; align-items: flex-start; gap: 10px; cursor: pointer; }
 .publish-row-check input { accent-color: var(--accent); margin: 3px 0 0; flex-shrink: 0; }
 .publish-row-check .row-text { display: flex; flex-direction: column; gap: 2px; }

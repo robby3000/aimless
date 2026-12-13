@@ -232,6 +232,41 @@ test('walk intro is omitted when empty or absent, and capped at 200 chars', asyn
   assert.ok(long.includes(`<p class="walk-intro">${'x'.repeat(200)}</p>`));
 });
 
+const PROFILE = {
+  name: 'Rob',
+  bio: 'Walks <slowly> & badly.',
+  links: [
+    { label: 'My "site"', url: 'rob.neocities.org' },
+    { label: 'Sneaky', url: 'javascript:alert(1)' },
+  ],
+};
+
+test('creator block renders the bio and Elsewhere links, escaped, before the footer', async () => {
+  const html = await buildHTMLExport(WALK, [], '<svg></svg>', '', 'sky', { profile: PROFILE });
+  const block = html.slice(html.indexOf('<section class="creator">'), html.indexOf('</section>'));
+  assert.ok(block.includes('<p class="creator-bio">Walks &lt;slowly&gt; &amp; badly.</p>'));
+  assert.ok(block.includes('<h2>Elsewhere</h2>'));
+  assert.ok(block.includes('<a href="https://rob.neocities.org/" target="_blank" rel="noopener noreferrer">My &quot;site&quot;'));
+  assert.ok(!html.includes('javascript:'), 'invalid links are dropped at build time');
+  assert.ok(html.indexOf('</section>') < html.indexOf('<footer>'));
+  assert.ok(!html.includes('<script'));
+});
+
+test('creator block honours the per-walk include flags', async () => {
+  const noBio = await buildHTMLExport({ ...WALK, profileInclude: { bio: false, links: true } }, [], '<svg></svg>', '', 'sky', { profile: PROFILE });
+  assert.ok(!noBio.includes('class="creator-bio"') && noBio.includes('<h2>Elsewhere</h2>'));
+  const noLinks = await buildHTMLExport({ ...WALK, profileInclude: { bio: true, links: false } }, [], '<svg></svg>', '', 'sky', { profile: PROFILE });
+  assert.ok(noLinks.includes('class="creator-bio"') && !noLinks.includes('<h2>Elsewhere</h2>'));
+  const neither = await buildHTMLExport({ ...WALK, profileInclude: { bio: false, links: false } }, [], '<svg></svg>', '', 'sky', { profile: PROFILE });
+  assert.ok(!neither.includes('class="creator"'));
+});
+
+test('creator block is omitted without a profile, and Elsewhere without valid links', async () => {
+  assert.ok(!(await buildHTMLExport(WALK, [], '<svg></svg>')).includes('class="creator"'));
+  const badOnly = await buildHTMLExport(WALK, [], '<svg></svg>', '', 'sky', { profile: { bio: 'hi', links: [{ label: 'x', url: 'ftp://x.com' }] } });
+  assert.ok(badOnly.includes('class="creator-bio"') && !badOnly.includes('<h2>Elsewhere</h2>'));
+});
+
 test('photos embed as plain img in a .photo-frame wrapper', async () => {
   const html = await buildHTMLExport(WALK, [{ stopSeq: 0, dataUrl: 'data:image/jpeg;base64,QUJD' }], '<svg></svg>');
   assert.ok(html.includes('<img src="data:image/jpeg;base64,QUJD" alt="photo">'));

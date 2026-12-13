@@ -16,7 +16,7 @@ import { surpriseSpec } from '../surprise.js';
 import { put, get, all, byIndex, del } from '../store.js';
 import { unreachableRate } from '../proximity.js';
 import { formatKm, bounds } from '../geo.js';
-import { buildHTMLExport, downloadFile, voiceName, formatWalkDate, parseMyVoiceText, esc, walkIntroHtml, WALK_INTRO_MAX } from '../export.js';
+import { buildHTMLExport, downloadFile, voiceName, formatWalkDate, parseMyVoiceText, esc, walkIntroHtml, WALK_INTRO_MAX, creatorHtml } from '../export.js';
 import { buildKmlString } from '../kml.js';
 import { SKINS, getSkin, allSkins, setImportedSkins, scopeCSS, BASE_CSS } from '../skins.js';
 import { parseSkinFile, skinFileJson } from '../skin-import.js';
@@ -30,6 +30,7 @@ import { RING_JOIN_ADDRESS, ringJoinMailto } from '../ring.js';
 import { traceSVG } from '../markup.js';
 import { isIOS } from '../platform.js';
 import { askConfirm, askText } from './modals.js';
+import { getProfile, openProfile, onProfileSaved } from './profile.js';
 
 // Injected by index.html — shared with the go/walk/archive screens.
 let dbPromise, showScreen, showToast, savePrefs, toastHold, toastRelease;
@@ -601,6 +602,9 @@ function renderPublishConsent() {
   document.getElementById('publish-url').textContent = targets.pageUrl;
   publishIntro.value = walk.intro ?? '';
   publishIntroCount.textContent = `${publishIntro.value.length}/${WALK_INTRO_MAX}`;
+  document.getElementById('publish-include-bio').checked = walk.profileInclude?.bio !== false;
+  document.getElementById('publish-include-links').checked = walk.profileInclude?.links !== false;
+  renderProfileSummary();
   // The ring is opt-in every build: unticked by default, honoured on rebuild.
   document.getElementById('publish-ring').checked = walk.neocities?.ring ?? false;
 }
@@ -623,6 +627,40 @@ publishIntro.addEventListener('input', () => {
     const db = await dbPromise;
     if (db) await put(db, 'walks', walk);
   }, 400);
+});
+// Creator profile on the build step: what the profile holds, plus the
+// per-walk include switches. Like the intro, the switches belong to the
+// walk and save on change; the profile itself is edited in its dialog.
+function renderProfileSummary() {
+  const p = getProfile();
+  const parts = [p.name, p.bio && 'about line', p.links.length && `${p.links.length} link${p.links.length === 1 ? '' : 's'}`].filter(Boolean);
+  document.getElementById('publish-profile-summary').textContent = parts.length ? parts.join(', ') : 'Nothing added yet.';
+}
+// The detail view mirrors the artifact: its creator block follows the
+// profile and the walk's include switches without a full re-render.
+function refreshCreatorBlock() {
+  const content = document.getElementById('detail-content');
+  if (!currentDetailWalk || !content) return;
+  content.querySelector(':scope > .creator')?.remove();
+  content.insertAdjacentHTML('beforeend', creatorHtml(getProfile(), currentDetailWalk.profileInclude));
+}
+async function saveProfileInclude() {
+  const walk = currentDetailWalk;
+  if (!walk) return;
+  walk.profileInclude = {
+    bio: document.getElementById('publish-include-bio').checked,
+    links: document.getElementById('publish-include-links').checked,
+  };
+  refreshCreatorBlock();
+  const db = await dbPromise;
+  if (db) await put(db, 'walks', walk);
+}
+document.getElementById('publish-include-bio').addEventListener('change', saveProfileInclude);
+document.getElementById('publish-include-links').addEventListener('change', saveProfileInclude);
+document.getElementById('publish-edit-profile').addEventListener('click', openProfile);
+onProfileSaved(() => {
+  renderProfileSummary();
+  refreshCreatorBlock();
 });
 document.getElementById('publish-change-site').addEventListener('click', () => {
   siteInput.value = siteBase;
@@ -1535,6 +1573,7 @@ export async function showWalkDetail(walkId) {
     <div class="trace">${svg}${walkIntroHtml(walk)}</div>
     ${stopHtml}
     ${myVoiceTail}
+    ${creatorHtml(getProfile(), walk.profileInclude)}
   `;
 
   applySkin();
@@ -1653,6 +1692,7 @@ async function buildCurrentDetailHTML(extraOpts = {}) {
     || (siteBase && anyBuild ? `${siteBase}aimless/` : '');
   const feedHref = indexHref ? `${indexHref}feed.xml` : '';
   return buildHTMLExport(currentDetailWalk, rendered, svg, skin.css, skin.icon, {
+    profile: getProfile(),
     indexHref,
     feedHref,
     headHtml,
@@ -1963,7 +2003,9 @@ exportSheet.addEventListener('click', async (e) => {
   if (!action || !currentDetailWalk) return;
   exportSheetCtl.close();
 
-  if (action === 'share-link') {
+  if (action === 'profile') {
+    openProfile();
+  } else if (action === 'share-link') {
     await sharePageLink();
   } else if (action === 'share-html') {
     const html = await buildCurrentDetailHTML();

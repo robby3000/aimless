@@ -108,6 +108,16 @@ label.stop-face, label.stop-back, label.zoom-face, label.zoom-back { display: no
    plain paragraphs — no card frame, rule, or stop number. */
 .myvoice-tail { margin-top: 24px; }
 .myvoice-tail p { margin: 0 0 1.1em; font-size: 1.1rem; line-height: 1.6; overflow-wrap: break-word; }
+/* Creator block: the walker's about line and Elsewhere links, closing the
+   walk content above the footer. Whitespace sets it apart - the last
+   stop's own rule already divides, a second rule would double it. */
+.creator { margin-top: 40px; overflow-wrap: break-word; }
+.creator-bio { font-size: 1rem; line-height: 1.6; }
+.creator-bio + .creator-links { margin-top: 18px; }
+.creator-links h2 { font-family: var(--body-font); font-size: 0.75rem; font-weight: 400; text-transform: uppercase; letter-spacing: 0.12em; color: var(--fg-dim); margin-bottom: 6px; }
+.creator-links ul { list-style: none; display: flex; flex-wrap: wrap; gap: 4px 18px; }
+.creator-links a { color: var(--accent); text-decoration: none; }
+.ext-icon { width: 0.75em; height: 0.75em; margin-left: 0.25em; vertical-align: -0.05em; }
 footer { margin-top: 32px; color: var(--fg-dim); font-size: 0.8rem; text-align: center; }
 footer a { color: inherit; }
 /* Webring nav on published artifacts: a quiet row inside the footer, so
@@ -666,12 +676,12 @@ body {
    in (and have defeated mandatory snap in the field). Spacing lives in
    padding. Class selectors are needed: body > * loses to BASE margins. */
 body > * { scroll-snap-align: start; }
-body > header, body > .trace, body > .stop, body > .myvoice-tail, body > footer { margin: 0; }
+body > header, body > .trace, body > .stop, body > .myvoice-tail, body > .creator, body > footer { margin: 0; }
 /* The footer is a full slide, not a short trailing strip: a short last
    child has no stable snap point in WebKit (mandatory snap either hides
    it or bounces back before it can be tapped). Same full-port rule as
    the other blocks, content centred on its screen. */
-header, .trace, .stop, .myvoice-tail, footer {
+header, .trace, .stop, .myvoice-tail, .creator, footer {
   min-height: 100%;
   display: flex;
   flex-direction: column;
@@ -781,7 +791,7 @@ footer { padding: 40px 24px; align-items: center; text-align: center; }
   html, body { height: auto; }
   html { overflow: visible; }
   body { overflow: visible; scroll-snap-type: none; }
-  header, .trace, .stop, .myvoice-tail { min-height: 0; display: block; padding: 0; }
+  header, .trace, .stop, .myvoice-tail, .creator { min-height: 0; display: block; padding: 0; }
   .stop-num { font-size: 1.4rem; }
   .photo-frame { height: auto; }
   .photo-frame > * { height: auto; }
@@ -842,7 +852,7 @@ body > * {
 /* Margins between snap areas are dead scrollable space (the BASE .trace
    margin produced a phantom vertical scroll). Class selectors — body > *
    loses to BASE's class rules. */
-body > .trace, body > .stop, body > .myvoice-tail, body > footer, body > header { margin: 0; }
+body > .trace, body > .stop, body > .myvoice-tail, body > .creator, body > footer, body > header { margin: 0; }
 
 /* Title slide: centred, with the swipe hint as the affordance. */
 header { align-items: center; text-align: center; }
@@ -995,7 +1005,7 @@ body {
 @media (min-width: 720px) {
   body { grid-template-columns: repeat(3, 1fr); gap: 18px; padding: 24px; }
 }
-header, .trace, .myvoice-tail, footer { grid-column: 1 / -1; }
+header, .trace, .myvoice-tail, .creator, footer { grid-column: 1 / -1; }
 header { padding-bottom: 10px; border-bottom: 1px solid var(--rule); }
 header .summary { margin-bottom: 0; }
 .trace { background: var(--surface); border: 1px solid var(--rule); }

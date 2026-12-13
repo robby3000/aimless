@@ -5,6 +5,7 @@ import { unreachableRate } from './proximity.js';
 import { formatKm } from './geo.js';
 import { BASE_CSS, PRINT_CSS } from './skins.js';
 import { ringFooterHtml } from './ring.js';
+import { cleanProfile } from './profile.js';
 
 
 export const esc = (value) => String(value).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -129,6 +130,30 @@ export function walkIntroHtml(walk) {
   return intro ? `<p class="walk-intro">${esc(intro)}</p>` : '';
 }
 
+// Lucide "external-link" icon (ISC licence, lucide.dev), inlined so the
+// keepsake needs no network. Sized by CSS (.ext-icon).
+const EXT_ICON = '<svg class="ext-icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>';
+
+/**
+ * The creator block: the profile's about line and its Elsewhere links,
+ * between the walk content and the footer. The profile is re-cleaned here
+ * (links revalidated at build time); walk.profileInclude switches each
+ * part off per walk (both default on). '' when nothing is left to show.
+ */
+export function creatorHtml(profile, include = {}) {
+  const p = cleanProfile(profile);
+  const bio = include.bio !== false ? p.bio : '';
+  const links = include.links !== false ? p.links : [];
+  if (!bio && !links.length) return '';
+  const bioHtml = bio ? `<p class="creator-bio">${esc(bio)}</p>` : '';
+  const linksHtml = links.length
+    ? `<div class="creator-links"><h2>Elsewhere</h2><ul>${links
+        .map((l) => `<li><a href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${esc(l.label)}${EXT_ICON}</a></li>`)
+        .join('')}</ul></div>`
+    : '';
+  return `<section class="creator">${bioHtml}${linksHtml}</section>`;
+}
+
 /** Render one My Voice block: every internal line break becomes a line. */
 function myVoiceBlockHtml(block) {
   return `<div class="card-text card-haiku myvoice-text">${block.split('\n').map((l) => `<span class="haiku-line">${esc(l)}</span>`).join('')}</div>`;
@@ -152,7 +177,8 @@ function myVoiceBlockHtml(block) {
  *   text (escaped); `headHtml` is emitted verbatim on its own line after
  *   the viewport meta, for caller-built OG tags (see publish.js
  *   `ogHeadHtml`); `ring: { slug }` adds the webring's prev/random/next
- *   links to the footer for ring-ticked published walks.
+ *   links to the footer for ring-ticked published walks; `profile` is
+ *   the creator profile (lib/profile.js shape) for the creator block.
  */
 export async function buildHTMLExport(walk, photos, svgTrace, skinCss = '', icon = 'sky', opts = {}) {
   const photoDataUrls = new Map();
@@ -259,6 +285,7 @@ export async function buildHTMLExport(walk, photos, svgTrace, skinCss = '', icon
   // build time, so the artifact still runs no code - the hub resolves.
   const ringNavHtml = opts.ring?.slug ? ringFooterHtml(opts.ring.slug) : '';
   const introHtml = walkIntroHtml(walk);
+  const creatorBlock = creatorHtml(opts.profile, walk.profileInclude);
 
   return `<!DOCTYPE html>
 <html lang="en">
@@ -284,6 +311,7 @@ ${embeddedCss}
   <div class="trace">${svgTrace}${introHtml}</div>
   ${stopCards}
   ${myVoiceTail}
+  ${creatorBlock}
   <footer>Created with <a href="https://aimless.earth">Aimless</a>${indexLinkHtml}${feedLinkHtml}${ringNavHtml}</footer>
 </body>
 </html>`;
