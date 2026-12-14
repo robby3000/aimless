@@ -937,11 +937,11 @@ body > nav button.active {
 .publish-row { display: flex; flex-direction: column; gap: 2px; font-size: 0.9rem; }
 .publish-group > label.publish-row + .publish-field { margin-top: -6px; }
 .publish-row .row-title { font-weight: 500; color: var(--fg); }
-#publish-box .row-sub, #profile-box .row-sub { font-size: 0.78rem; color: var(--fg-dim); line-height: 1.4; margin: 0; }
-#publish-box .row-sub a { color: var(--accent); }
+#publish-box .row-sub, #profile-box .row-sub, #intro-box .row-sub { font-size: 0.78rem; color: var(--fg-dim); line-height: 1.4; margin: 0; }
+#publish-box .row-sub a, #intro-box .row-sub a { color: var(--accent); }
 /* Creator profile dialog: each Elsewhere link is a label + address pair
    with its own move/remove tools; invalid pairs are outlined on Save. */
-#profile-box .profile-intro { margin: -6px 0 12px; }
+#profile-box .profile-intro, #intro-box .profile-intro { margin: -6px 0 12px; }
 .profile-links { display: flex; flex-direction: column; gap: 10px; }
 .profile-links:empty { display: none; }
 .profile-link { display: flex; gap: 8px; align-items: stretch; }
