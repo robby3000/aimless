@@ -58,7 +58,7 @@ export const BASE_CSS = `
 body {
   background: var(--bg); color: var(--fg);
   font-family: var(--body-font);
-  line-height: 1.6; padding: 24px; max-width: 640px; margin: 0 auto;
+  line-height: 1.6; padding: 10px 24px 24px; max-width: 640px; margin: 0 auto;
 }
 h1 { font-family: var(--heading-font); font-size: 1.4rem; margin-bottom: 4px; }
 h1 a { color: inherit; text-decoration: none; }
@@ -115,7 +115,9 @@ label.stop-face, label.stop-back, label.zoom-face, label.zoom-back { display: no
 .creator { margin-top: 40px; overflow-wrap: break-word; }
 .creator-bio { font-size: 1rem; line-height: 1.6; }
 .creator-bio + .creator-links { margin-top: 18px; }
-.creator-links h2 { font-family: var(--body-font); font-size: 0.75rem; font-weight: 400; text-transform: uppercase; letter-spacing: 0.12em; color: var(--fg-dim); margin-bottom: 6px; }
+/* The optional bio heading takes the same quiet small-caps form as the
+   Elsewhere heading below it. */
+.creator-biohead, .creator-links h2 { font-family: var(--body-font); font-size: 0.75rem; font-weight: 400; text-transform: uppercase; letter-spacing: 0.12em; color: var(--fg-dim); margin-bottom: 6px; }
 .creator-links ul { list-style: none; display: flex; flex-wrap: wrap; gap: 4px 18px; }
 .creator-links a { color: var(--accent); text-decoration: none; }
 .ext-icon { width: 0.75em; height: 0.75em; margin-left: 0.25em; vertical-align: -0.05em; }

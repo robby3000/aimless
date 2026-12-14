@@ -263,6 +263,15 @@ test('creator block honours the per-walk include flags', async () => {
   assert.ok(!neither.includes('class="creator"'));
 });
 
+test('creator block renders the optional bio heading escaped, only with the bio', async () => {
+  const headed = await buildHTMLExport(WALK, [], '<svg></svg>', '', 'sky', { profile: { ...PROFILE, bioHeading: 'Who <am> I?' } });
+  assert.ok(headed.includes('<h2 class="creator-biohead">Who &lt;am&gt; I?</h2><p class="creator-bio">'));
+  const headingOnly = await buildHTMLExport(WALK, [], '<svg></svg>', '', 'sky', { profile: { bioHeading: 'Who am I?' } });
+  assert.ok(!headingOnly.includes('<h2 class="creator-biohead">'));
+  const bioHidden = await buildHTMLExport({ ...WALK, profileInclude: { bio: false, links: true } }, [], '<svg></svg>', '', 'sky', { profile: { ...PROFILE, bioHeading: 'Who am I?' } });
+  assert.ok(!bioHidden.includes('<h2 class="creator-biohead">') && bioHidden.includes('<h2>Elsewhere</h2>'));
+});
+
 test('creator block is omitted without a profile, and Elsewhere without valid links', async () => {
   assert.ok(!(await buildHTMLExport(WALK, [], '<svg></svg>')).includes('class="creator"'));
   const badOnly = await buildHTMLExport(WALK, [], '<svg></svg>', '', 'sky', { profile: { bio: 'hi', links: [{ label: 'x', url: 'ftp://x.com' }] } });

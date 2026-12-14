@@ -2,7 +2,7 @@
 // "Elsewhere" links, kept in local prefs and baked into artifacts at build
 // time. Pure: validation and cleaning only. No DOM, no storage.
 
-export const PROFILE_LIMITS = { name: 40, bio: 140, links: 10, label: 40 };
+export const PROFILE_LIMITS = { name: 40, bio: 140, bioHeading: 40, links: 10, label: 40 };
 
 /**
  * A link URL as typed: trims, prepends https:// when no scheme is given,
@@ -19,7 +19,7 @@ export function normalizeLinkUrl(raw) {
     return null;
   }
   if (!/^https?:$/.test(url.protocol) || url.username || url.password) return null;
-  if (!url.hostname.includes('.') || url.hostname.startsWith('.') || url.hostname.endsWith('.')) return null;
+  if (!/^[a-z0-9-][a-z0-9.-]*\.[a-z0-9-]{2,}$/.test(url.hostname)) return null;
   return url.href;
 }
 
@@ -38,6 +38,7 @@ export function cleanProfile(raw) {
   return {
     name: oneLine(raw?.name, PROFILE_LIMITS.name),
     bio: oneLine(raw?.bio, PROFILE_LIMITS.bio),
+    bioHeading: oneLine(raw?.bioHeading, PROFILE_LIMITS.bioHeading),
     links,
   };
 }

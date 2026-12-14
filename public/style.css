@@ -853,7 +853,7 @@ body > nav button.active {
 #toast[hidden] { display: none; }
 
 /* --- Confirm dialog (destructive actions) + filename + publish dialogs --- */
-#confirm-overlay, #filename-overlay, #photo-hint-overlay, #publish-overlay, #profile-overlay {
+#confirm-overlay, #filename-overlay, #photo-hint-overlay, #publish-overlay, #profile-overlay, #intro-overlay {
   position: fixed;
   inset: 0;
   background: rgba(0, 0, 0, 0.55);
@@ -868,8 +868,8 @@ body > nav button.active {
   padding: 15vh 24px 24px;
   padding-top: 15svh;
 }
-#confirm-overlay[hidden], #filename-overlay[hidden], #photo-hint-overlay[hidden], #publish-overlay[hidden], #profile-overlay[hidden] { display: none; }
-#confirm-box, #filename-box, #photo-hint-box, #publish-box, #profile-box {
+#confirm-overlay[hidden], #filename-overlay[hidden], #photo-hint-overlay[hidden], #publish-overlay[hidden], #profile-overlay[hidden], #intro-overlay[hidden] { display: none; }
+#confirm-box, #filename-box, #photo-hint-box, #publish-box, #profile-box, #intro-box {
   background: var(--surface);
   border: 1px solid var(--surface-2);
   border-radius: 12px;
@@ -878,10 +878,10 @@ body > nav button.active {
   width: 100%;
   box-shadow: 0 8px 32px rgba(0,0,0,0.5);
 }
-#publish-box, #profile-box { max-width: 380px; max-height: calc(85vh - 24px); max-height: calc(85svh - 24px); overflow-y: auto; }
+#publish-box, #profile-box, #intro-box { max-width: 380px; max-height: calc(85vh - 24px); max-height: calc(85svh - 24px); overflow-y: auto; }
 #confirm-text, #photo-hint-text { margin-bottom: 16px; font-size: 0.95rem; }
 #filename-label { margin-bottom: 10px; font-size: 0.95rem; }
-#filename-input, #site-address, #publish-intro, #profile-name, #profile-bio, .profile-link input {
+#filename-input, #site-address, #publish-intro, #profile-name, #profile-bio, #profile-bio-heading, #intro-field, .profile-link input {
   width: 100%;
   box-sizing: border-box;
   margin-bottom: 16px;
@@ -892,7 +892,7 @@ body > nav button.active {
   border-radius: var(--radius);
   font: inherit;
 }
-#filename-input:focus, #site-address:focus, #publish-intro:focus, #profile-name:focus, #profile-bio:focus, .profile-link input:focus { border-color: var(--accent); outline: none; }
+#filename-input:focus, #site-address:focus, #publish-intro:focus, #profile-name:focus, #profile-bio:focus, #profile-bio-heading:focus, #intro-field:focus, .profile-link input:focus { border-color: var(--accent); outline: none; }
 #publish-intro, #profile-bio { resize: vertical; margin-bottom: 4px; font-size: 0.9rem; line-height: 1.4; }
 #profile-name { margin-bottom: 0; }
 .publish-heading { font-size: 0.95rem; font-weight: 600; margin-bottom: 12px; }
@@ -911,6 +911,10 @@ body > nav button.active {
 .info-kofi img { display: block; width: 150px; height: auto; }
 .info-version { font-size: 0.7rem; color: var(--fg-dim); text-align: center; margin-top: 32px; opacity: 0.65; cursor: pointer; }
 .link-btn { background: none; border: none; padding: 0; color: var(--fg-dim); font-size: 0.8rem; text-decoration: underline; cursor: pointer; margin-bottom: 12px; }
+/* [add/edit intro text] sits under the walk intro inside the detail view's
+   trace card, aligned with the paragraph's left edge. Scoped past the
+   detail view's own `*` reset. */
+#detail-content .intro-edit { display: block; width: fit-content; margin-top: 10px; }
 .publish-page-note a { word-break: break-all; }
 .publish-count { font-size: 0.75rem; color: var(--fg-dim); text-align: right; }
 .publish-files { list-style: none; margin: 0 0 14px; padding: 0; font-size: 0.85rem; }

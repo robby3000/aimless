@@ -20,7 +20,9 @@ export function loadProfilePrefs(prefs) { profile = cleanProfile(prefs?.profile)
 export function profilePrefValues() { return { profile }; }
 
 const overlay = document.getElementById('profile-overlay');
+const box = document.getElementById('profile-box');
 const nameInput = document.getElementById('profile-name');
+const bioHeadInput = document.getElementById('profile-bio-heading');
 const bioInput = document.getElementById('profile-bio');
 const bioCount = document.getElementById('profile-bio-count');
 const linksEl = document.getElementById('profile-links');
@@ -99,12 +101,14 @@ bioInput.addEventListener('input', updateBioCount);
 
 export function openProfile() {
   nameInput.value = profile.name;
+  bioHeadInput.value = profile.bioHeading;
   bioInput.value = profile.bio;
   updateBioCount();
   linksEl.replaceChildren(...profile.links.map(linkRow));
   syncLinkTools();
   errorEl.hidden = true;
   overlay.hidden = false;
+  box.scrollTop = 0;
   nameInput.focus();
 }
 
@@ -130,7 +134,7 @@ function saveProfile() {
   }
   errorEl.hidden = !bad;
   if (bad) return;
-  profile = cleanProfile({ name: nameInput.value, bio: bioInput.value, links });
+  profile = cleanProfile({ name: nameInput.value, bio: bioInput.value, bioHeading: bioHeadInput.value, links });
   deps.savePrefs();
   closeProfile();
   deps.showToast('Profile saved');

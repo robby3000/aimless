@@ -13,7 +13,7 @@ test('normalizeLinkUrl rejects unsafe protocols, credentials and junk', () => {
     '', '   ', null, undefined,
     'javascript:alert(1)', 'JavaScript://x.com/%0Aalert(1)', 'data:text/html,hi', 'mailto:a@b.com',
     'ftp://example.com', 'https://user:pass@example.com', 'https://user@example.com',
-    'localhost', 'https://nodot', 'https://.example.com', 'not a url',
+    'localhost', 'https://nodot', 'https://.example.com', 'https://x.c', 'not a url',
   ]) {
     assert.equal(normalizeLinkUrl(bad), null, String(bad));
   }
@@ -25,6 +25,7 @@ test('cleanProfile trims fields to their limits and collapses whitespace', () =>
   assert.ok(p.name.startsWith('Rob x'));
   assert.equal(p.bio, 'a b c');
   assert.equal(cleanProfile({ bio: 'y'.repeat(200) }).bio.length, PROFILE_LIMITS.bio);
+  assert.equal(cleanProfile({ bioHeading: 'h'.repeat(60) }).bioHeading.length, PROFILE_LIMITS.bioHeading);
 });
 
 test('cleanProfile keeps only links with a label and a valid URL, capped at ten', () => {
@@ -43,6 +44,6 @@ test('cleanProfile keeps only links with a label and a valid URL, capped at ten'
 
 test('cleanProfile accepts absent or malformed input', () => {
   for (const raw of [undefined, null, {}, { links: 'nope' }, { links: [null, 3] }]) {
-    assert.deepEqual(cleanProfile(raw), { name: '', bio: '', links: [] });
+    assert.deepEqual(cleanProfile(raw), { name: '', bio: '', bioHeading: '', links: [] });
   }
 });

@@ -537,6 +537,36 @@ elSkinManageList.addEventListener('click', async (e) => {
   }
 });
 
+// --- Walk intro dialog (opened from the detail screen's edit link) ---
+const introOverlay = document.getElementById('intro-overlay');
+const introBox = document.getElementById('intro-box');
+const introField = document.getElementById('intro-field');
+const introCount = document.getElementById('intro-count');
+
+function openIntro() {
+  const walk = currentDetailWalk;
+  if (!walk) return;
+  introField.value = walk.intro ?? '';
+  introCount.textContent = `${introField.value.length}/${WALK_INTRO_MAX}`;
+  introOverlay.hidden = false;
+  introBox.scrollTop = 0;
+  introField.focus();
+}
+function closeIntro() { introOverlay.hidden = true; }
+document.getElementById('btn-intro-done').addEventListener('click', closeIntro);
+introOverlay.addEventListener('click', (e) => {
+  if (e.target === introOverlay) closeIntro();   // backdrop closes
+});
+introField.addEventListener('input', () => setWalkIntro(introField.value));
+// Same stacking rule as the profile dialog: while this is open, Escape is
+// ours alone — never let it fall through to the publish dialog.
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && !introOverlay.hidden) {
+    e.stopImmediatePropagation();
+    closeIntro();
+  }
+});
+
 // --- Publish dialog (website hand-off) ---
 // One modal, three steps: site address, consent + description, hand-off.
 const publishOverlay = document.getElementById('publish-overlay');
@@ -555,6 +585,7 @@ let publishBuilt = null;   // { htmlName, imageName, htmlBlob, jpgBlob }
 
 function showPublishStep(step) {
   for (const [name, el] of Object.entries(publishSteps)) el.hidden = name !== step;
+  publishBox.scrollTop = 0;
   publishBox.setAttribute('aria-labelledby', `publish-heading-${step}`);
   if (step === 'site') {
     siteError.hidden = true;
@@ -610,24 +641,32 @@ function renderPublishConsent() {
 }
 // The intro belongs to the walk, not the build: it saves as you type (a
 // Cancel keeps it), feeds standalone HTML exports too, and the detail
-// view behind the sheet shows it live.
+// view behind the sheet shows it live. Both editors — this field and the
+// Walk intro dialog on the detail screen — go through setWalkIntro so
+// they can't drift apart.
 let introSaveTimer = null;
-publishIntro.addEventListener('input', () => {
+function setWalkIntro(value) {
   const walk = currentDetailWalk;
   if (!walk) return;
-  walk.intro = publishIntro.value;
-  publishIntroCount.textContent = `${publishIntro.value.length}/${WALK_INTRO_MAX}`;
+  walk.intro = value;
+  publishIntro.value = value;
+  publishIntroCount.textContent = `${value.length}/${WALK_INTRO_MAX}`;
+  introField.value = value;
+  introCount.textContent = `${value.length}/${WALK_INTRO_MAX}`;
   const trace = document.querySelector('#detail-content .trace');
   if (trace) {
     trace.querySelector('.walk-intro')?.remove();
-    trace.insertAdjacentHTML('beforeend', walkIntroHtml(walk));
+    const editLink = trace.querySelector('.intro-edit');
+    if (editLink) editLink.insertAdjacentHTML('beforebegin', walkIntroHtml(walk));
+    else trace.insertAdjacentHTML('beforeend', walkIntroHtml(walk));
   }
   clearTimeout(introSaveTimer);
   introSaveTimer = setTimeout(async () => {
     const db = await dbPromise;
     if (db) await put(db, 'walks', walk);
   }, 400);
-});
+}
+publishIntro.addEventListener('input', () => setWalkIntro(publishIntro.value));
 // Creator profile on the build step: what the profile holds, plus the
 // per-walk include switches. Like the intro, the switches belong to the
 // walk and save on change; the profile itself is edited in its dialog.
@@ -1260,6 +1299,7 @@ for (const type of ['pointerup', 'pointercancel']) {
 
 detailContent.addEventListener('click', (e) => {
   if (suppressClick) { suppressClick = false; return; }
+  if (e.target.closest('.intro-edit')) { openIntro(); return; }
   const frame = e.target.closest('.photo-frame');
   if (!selectedPhotoSeqs.size) {
     // Outside selection mode a short tap drives the skin's expansion
@@ -1577,7 +1617,7 @@ export async function showWalkDetail(walkId) {
       <b>${reached}</b> of ${walk.stops.length} stops reached.
     </div>
     </header>
-    <div class="trace">${svg}${walkIntroHtml(walk)}</div>
+    <div class="trace">${svg}${walkIntroHtml(walk)}<button type="button" class="link-btn intro-edit">[add/edit intro text]</button></div>
     ${stopHtml}
     ${myVoiceTail}
     ${creatorHtml(getProfile(), walk.profileInclude)}
@@ -1882,6 +1922,7 @@ function makeSheet(sheetEl, overlayEl) {
     returnFocus = document.activeElement;
     overlayEl.hidden = false;
     sheetEl.hidden = false;
+    sheetEl.scrollTop = 0;   // sheets always open at their top
     void overlayEl.offsetWidth; // force reflow so the transition runs
     overlayEl.classList.add('visible');
     sheetEl.classList.add('visible');

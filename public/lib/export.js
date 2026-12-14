@@ -130,7 +130,8 @@ export function walkIntroHtml(walk) {
 const EXT_ICON = '<svg class="ext-icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>';
 
 /**
- * The creator block: the profile's about line and its Elsewhere links,
+ * The creator block: the profile's about line (with its optional bio
+ * heading) and its Elsewhere links,
  * between the walk content and the footer. The profile is re-cleaned here
  * (links revalidated at build time); walk.profileInclude switches each
  * part off per walk (both default on). '' when nothing is left to show.
@@ -140,7 +141,9 @@ export function creatorHtml(profile, include = {}) {
   const bio = include.bio !== false ? p.bio : '';
   const links = include.links !== false ? p.links : [];
   if (!bio && !links.length) return '';
-  const bioHtml = bio ? `<p class="creator-bio">${esc(bio)}</p>` : '';
+  const bioHtml = bio
+    ? `${p.bioHeading ? `<h2 class="creator-biohead">${esc(p.bioHeading)}</h2>` : ''}<p class="creator-bio">${esc(bio)}</p>`
+    : '';
   const linksHtml = links.length
     ? `<div class="creator-links"><h2>Elsewhere</h2><ul>${links
         .map((l) => `<li><a href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${esc(l.label)}${EXT_ICON}</a></li>`)
