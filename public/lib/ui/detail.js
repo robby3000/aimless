@@ -585,7 +585,7 @@ let publishBuilt = null;   // { htmlName, imageName, htmlBlob, jpgBlob }
 
 function showPublishStep(step) {
   for (const [name, el] of Object.entries(publishSteps)) el.hidden = name !== step;
-  publishBox.scrollTop = 0;
+  if (!publishOverlay.hidden) publishBox.scrollTop = 0;
   publishBox.setAttribute('aria-labelledby', `publish-heading-${step}`);
   if (step === 'site') {
     siteError.hidden = true;
@@ -598,6 +598,8 @@ function showPublishStep(step) {
 function openPublish(step) {
   showPublishStep(step);
   publishOverlay.hidden = false;
+  // scrollTop is a no-op while the box is display:none — reset after unhide
+  publishBox.scrollTop = 0;
 }
 function closePublish() {
   publishOverlay.hidden = true;
