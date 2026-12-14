@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#062a35">
   <!-- rewritten by scripts/stamp-sw.mjs alongside the sw.js cache name;
        excluded from the fingerprint by normalization (see stamp-sw.mjs) -->
-  <meta name="aimless-build" content="aimless-v0.2.0-33dbe95e">
+  <meta name="aimless-build" content="aimless-v0.2.0-8c4edfdb">
   <meta name="description" content="Follow an arrow, walk to random waypoints. At each one: a verse drawn from that exact location, and one photograph. Come back with a story.">
   <!-- Share card for aimless.earth links. og:image must be absolute:
        crawlers do not resolve relative paths, and the all-relative
@@ -2424,10 +2424,13 @@
         added.skins += 1;
       }
       // Restored prefs are stored but not applied to the live session -
-      // they take effect on the next launch.
+      // they take effect on the next launch. The whitelist is DEFAULT_PREFS
+      // plus newer keys the defaults object does not know (profile,
+      // neocitiesFeed, neocitiesRing); the loaders sanitise each one.
       if (backup.prefs) {
+        const extraPrefKeys = new Set(['profile', 'neocitiesFeed', 'neocitiesRing']);
         const picked = Object.fromEntries(
-          Object.entries(backup.prefs).filter(([key]) => key in DEFAULT_PREFS));
+          Object.entries(backup.prefs).filter(([key]) => key in DEFAULT_PREFS || extraPrefKeys.has(key)));
         await setPrefs(db, picked);
       }
       await detail.refreshImportedFilters();
