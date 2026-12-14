@@ -893,7 +893,7 @@ body > nav button.active {
   font: inherit;
 }
 #filename-input:focus, #site-address:focus, #publish-intro:focus, #profile-name:focus, #profile-bio:focus, #profile-bio-heading:focus, #intro-field:focus, .profile-link input:focus { border-color: var(--accent); outline: none; }
-#publish-intro, #profile-bio { resize: vertical; margin-bottom: 4px; font-size: 0.9rem; line-height: 1.4; }
+#publish-intro, #profile-bio, #intro-field { resize: vertical; margin-bottom: 4px; font-size: 0.9rem; line-height: 1.4; }
 #profile-name { margin-bottom: 0; }
 .publish-heading { font-size: 0.95rem; font-weight: 600; margin-bottom: 12px; }
 .publish-site-row { display: flex; align-items: center; gap: 6px; margin-bottom: 12px; }
@@ -942,6 +942,7 @@ body > nav button.active {
 /* Creator profile dialog: each Elsewhere link is a label + address pair
    with its own move/remove tools; invalid pairs are outlined on Save. */
 #profile-box .profile-intro, #intro-box .profile-intro { margin: -6px 0 12px; }
+#intro-box .confirm-actions { margin-top: 14px; }
 .profile-links { display: flex; flex-direction: column; gap: 10px; }
 .profile-links:empty { display: none; }
 .profile-link { display: flex; gap: 8px; align-items: stretch; }
