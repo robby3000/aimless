@@ -1283,7 +1283,7 @@ html:not(.app) .desktop-page { display: block; }
 .lp-bar {
   position: fixed; top: 0; left: 0; right: 0; z-index: 20;
   display: flex; align-items: center; justify-content: space-between;
-  padding: 16px 28px 22px; pointer-events: none;
+  padding: calc(16px + var(--safe-top)) 28px 22px; pointer-events: none;
   background: linear-gradient(var(--bg) 55%, rgba(6, 42, 53, 0));
 }
 .lp-bar > * { pointer-events: auto; }
@@ -1490,7 +1490,7 @@ html:not(.app) .desktop-page { display: block; }
   .lp-trace-wrap { order: -1; }
   .lp-trace-wrap svg { max-width: 260px; margin: 0; }
   .lp-trace-hint { text-align: left; }
-  .lp-bar { padding: 14px 20px 20px; }
+  .lp-bar { padding: calc(14px + var(--safe-top)) 20px 20px; }
   .lp-bar nav { display: none; }
   .lp-walk { grid-template-columns: 1fr; gap: 0; padding: 0 32px; }
   .lp-pin { height: 38svh; z-index: 5; background: linear-gradient(var(--bg) 88%, rgba(6, 42, 53, 0)); padding: 60px 0 16px; }
