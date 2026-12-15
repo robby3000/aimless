@@ -74,7 +74,7 @@ body > header {
   color: var(--fg);
 }
 .logo span { color: var(--accent); }
-.header-about { display: none; color: var(--fg); font-size: 0.9rem; text-decoration: none; }
+.header-about { display: none; color: var(--fg-dim); font-size: 0.7rem; letter-spacing: 0.18em; text-transform: uppercase; text-decoration: none; }
 body:has(#screen-info.active) .header-about { display: inline; }
 /* Detail screen drops the header: the artifact frame keeps a uniform
    teal border on all four sides, gaining a row of viewport. */
