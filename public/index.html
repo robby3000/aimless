@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#062a35">
   <!-- rewritten by scripts/stamp-sw.mjs alongside the sw.js cache name;
        excluded from the fingerprint by normalization (see stamp-sw.mjs) -->
-  <meta name="aimless-build" content="aimless-v0.2.0-8c4edfdb">
+  <meta name="aimless-build" content="aimless-v0.2.0-2a1c618a">
   <meta name="description" content="Follow an arrow, walk to random waypoints. At each one: a verse drawn from that exact location, and one photograph. Come back with a story.">
   <!-- Share card for aimless.earth links. og:image must be absolute:
        crawlers do not resolve relative paths, and the all-relative
@@ -323,6 +323,7 @@
   </main>
   <header>
     <div class="logo">Aimless<span>.</span></div>
+    <a class="header-about" href="./about.html">about</a>
   </header>
 
   <div id="inapp-banner" class="storage-banner" hidden>
@@ -469,26 +470,34 @@
   <!-- Info screen -->
   <section id="screen-info" class="screen">
     <div class="info-content">
+      <p><strong>TL;DR</strong> - install, follow the arrow, take photos at each waypoint, go home, choose a skin and image effects for your keepsake web page, publish and share.</p>
       <h2>How Aimless works</h2>
-      <p>It's a walk with random waypoints, so every walk is different. Follow the arrow and when you reach a waypoint you can take a photo. If you select a voice for your walk you will receive a verse at each stop. The GPS coordinates of the waypoint are used to generate the verse. At the end of the walk you receive a keepsake of your walk that shows your route together with the photos and verses of each waypoint. You can share and publish your walks. Think of it as a machine for creativity and random exploration, and occasional serendipity.</p>
+      <p>It's a walk with random waypoints, so every walk is different. Follow the arrow and when you reach a waypoint you can take a photo.</p>
+      <p>If you select a voice for your walk you will receive a verse at each stop. The GPS coordinates of the waypoint are used to seed the generated verse.</p>
+      <p>At the end of the walk you receive a keepsake of your walk that shows your route together with the photos and verses of each waypoint. You can share and publish your walks.</p>
+      <p>Think of it as a machine for creativity and random exploration, and occasional serendipity.</p>
       <h2>Starting</h2>
-      <p>Choose your settings, face the direction you'd like to drift, and press Go: the first waypoint lands roughly ahead of you. The Aimless app is not run from a server, it does not need an internet connection.</p>
+      <p>Choose your settings, face the direction you'd like to drift, and press <strong>go</strong>. The first waypoint lands roughly ahead of you.</p>
+      <p>The Aimless app is not run from a server, it does not need an internet connection.</p>
       <h2>During</h2>
-      <p>When you take a photo at a waypoint you can Retry (Retake) if you think you can get a better shot. You can tap 'Close as I can get' at any time if you are unable to reach a waypoint and take the photo from that location. The final waypoint will not be too far away from your starting point. When the walk finishes the 'Back to start' button points a compass arrow at your starting point, and 'I'm back' ends it.</p>
+      <p>When you take a photo at a waypoint you can <strong>Retry (Retake)</strong> if you think you can get a better shot. You can tap <strong>Close as I can get</strong> at any time if you are unable to reach a waypoint and take the photo from that location.</p>
+      <p>The final waypoint will not be too far away from your starting point. When the walk finishes the <strong>Back to start</strong> button points a compass arrow at your starting point, and <strong>I'm back</strong> ends it.</p>
       <h2>After</h2>
-      <p>Your walk is stored in the Archive, exporting gives you a self-contained HTML artifact that you can download or share. You can style it by choosing a skin and adding filter effects to the photos. The My Voice option does not add words, but you can attach your own text at export.</p>
+      <p>Your walk is stored in the <strong>Archive</strong>, exporting gives you a self-contained HTML artifact that you can download or share. You can style it by choosing a skin and adding filter effects to the photos.</p>
+      <p>The <strong>My Voice</strong> option does not add verses, but you can attach your own text at export or just have the images by themselves.</p>
       <h2>Sharing</h2>
       <p>There are various ways to share your walks from the export screen:</p>
       <ul>
-        <li>A 'Card'. An image that features your GPS route overlaid on one of the walk photos.</li>
+        <li>A <strong>Card</strong> is an image that features your GPS route overlaid on one of the walk photos.</li>
         <li>Sending the HTML file as an attachment to a message or email, it will open in any browser.</li>
         <li>Built-in export to a website hosting service like Neocities, GitHub Pages, or similar, and then share the resulting link to social media platforms.</li>
         <li>Share just the walk photos to social media platforms as a story, carousel, or as individual images.</li>
-        <li>Export the walk route as a .kml file for use in mapping applications like Google Earth and Organic Maps.</li>
+        <li>Export the walk route as a <code>.kml</code> file for use in mapping applications like Google Earth and Organic Maps.</li>
       </ul>
       <p>Use the #aimlesswalk hashtag when sharing your walks so other aimless wanderers can find you.</p>
       <h2>Offline and privacy</h2>
-      <p>Everything runs on your device and works offline once loaded. Nothing is uploaded, there is no tracking. A walk leaves the phone only as a file you choose to export. Note: installing Aimless to the home screen gives your walk archive storage the best protection and gives a full-screen experience.</p>
+      <p>Everything runs on your device and works offline once loaded. Nothing is uploaded, there is no tracking. A walk leaves the phone only as a file you choose to export.</p>
+      <p><strong>Important:</strong> installing Aimless to the home screen gives your walk archive storage the best protection and gives a full-screen experience.</p>
       <h2>FAQ</h2>
       <details>
         <summary>Which browser should I use?</summary>
@@ -497,7 +506,8 @@
       </details>
       <details>
         <summary>How do I install it?</summary>
-        <p><strong>Chrome on Android:</strong> tap the &#8942; menu, then "Add to Home screen" or "Install app". <strong>Safari on iPhone:</strong> tap Share, then "Add to Home Screen". After that, always open Aimless from its icon.</p>
+        <p><strong>Chrome on Android:</strong> tap the &#8942; menu, then <strong>Add to Home screen</strong> or <strong>install app</strong>.</p>
+        <p><strong>Safari on iPhone:</strong> tap Share, then <strong>Add to Home Screen</strong>. After that, always open Aimless from its icon.</p>
       </details>
       <details>
         <summary>Which permissions matter?</summary>
@@ -511,19 +521,20 @@
       </details>
       <details>
         <summary>Why is there no map?</summary>
-        <p>The absence is the design and part of the experience. Aimless is about being where you are. You follow an arrow, not a route, and the shape of your walk is only revealed afterwards. If you <em>do</em> want to navigate with a map during an Aimless walk (for example, if you are walking over challenging terrain with defined trails or footpaths) you can use an app like Organic Maps or CoMaps in tandem.</p>
+        <p>The absence is the design and part of the experience. Aimless is about being where you are. You follow an arrow, not a route, and the shape of your walk is only revealed afterwards.</p>
+        <p>If you <em>do</em> want to navigate with a map during an Aimless walk (for example, if you are walking over challenging terrain with defined trails or footpaths) you can use an app like Organic Maps or CoMaps in tandem.</p>
       </details>
       <details>
         <summary>Will my walks survive on my phone?</summary>
         <p>Aimless is a browser-based app. Your walks are stored locally on your phone. Walks can get deleted if website data is cleared or if the app is uninstalled. To preserve your walks do the following:</p>
         <ul>
           <li>Install Aimless to your home screen.</li>
-          <li>Regularly back up your walks by tapping the 'Back up' button in the Archive. This creates a JSON file that contains all your walks, photos, and saved filters. Restore brings them back, which is also how everything moves to a new phone.</li>
+          <li>Regularly back up your walks by tapping the <strong>Back up</strong> button in the Archive. This creates a JSON file that contains all your walks, photos, and saved filters. <strong>Restore</strong> brings them back, which is also how everything moves to a new phone.</li>
         </ul>
       </details>
       <details>
         <summary>What are the voices?</summary>
-        <p>For each random location, Aimless uses the coordinates as a seed to recombine lines from a pool to formulate a short verse. Each voice, except for My Voice and The Inner, has 16.7 million possible verses.</p>
+        <p>For each random location, Aimless uses the coordinates as a seed to recombine lines from a pool to formulate a short verse. Each voice, except for <strong>My Voice</strong> and <strong>The Inner</strong>, has 16.7 million possible verses.</p>
         <ul>
           <li><strong>The Crow</strong> - the appraising eye. Knows the difference between a thing that has been dropped and a thing that has been left.</li>
           <li><strong>The Threshold</strong> - the place that is neither. Doorways, crossings, and the moment in between.</li>
@@ -538,28 +549,32 @@
       </details>
       <details>
         <summary>What if a waypoint is somewhere I shouldn't go?</summary>
-        <p>Then don't go. Waypoints are random points; they know nothing of fences, railways, water, or private land. Use common sense, respect private property, and when in doubt tap 'Close as I can get' and the walk accepts where you stood and opens the camera mode for the waypoint photo.</p>
+        <p>Then don't go. Waypoints are random points; they know nothing of fences, railways, water, or private land. Use common sense, respect private property, and when in doubt tap <strong>Close as I can get</strong> and the walk accepts where you stood and opens the camera mode for the waypoint photo.</p>
       </details>
       <details>
         <summary>What does the Surprise filter do?</summary>
-        <p>Surprise applies a random stack of effects to a selected photo. It only works on one image at a time. Keep tapping until you get a good one. You can save a surprise effects stack as a new custom filter by tapping Save in the filter rail.</p>
+        <p><strong>Surprise</strong> applies a random stack of effects to a selected photo. It only works on one image at a time. Keep tapping until you get a good one. You can save a surprise effects stack as a new custom filter by tapping <strong>Save</strong> in the filter rail.</p>
       </details>
       <details>
         <summary>punk mode</summary>
-        <p>Punk mode is when you do not follow the arrow on purpose. When you get to a good spot tap 'Close as I can get', take a photo, OK, Continue. It's fine to turn your screen off between photos, your GPS route is then recorded as a straight line until you turn the screen back on.</p>
+        <p>Punk mode is when you do not follow the arrow on purpose. When you get to a good spot tap <strong>Close as I can get</strong>, take a photo, <strong>OK</strong>, <strong>Continue</strong>.</p>
+        <p>It's fine to turn your screen off between photos, your GPS route is then recorded as a straight line until you turn the screen back on.</p>
       </details>
       <details>
         <summary>What is Export Route?</summary>
-        <p>On a walk's export sheet, 'Export Route' downloads a .kml file which contains the plan path, your walked trace and each waypoint. You can import this file into mapping apps like Google Earth or Organic Maps. It contains the walk's real GPS coordinates, so share the file knowingly.</p>
+        <p>On a walk's export sheet, <strong>Export Route</strong> downloads a <code>.kml</code> file which contains the plan path, your walked trace and each waypoint. You can import this file into mapping apps like Google Earth or Organic Maps. It contains the walk's real GPS coordinates, so share the file knowingly.</p>
       </details>
       <details>
         <summary>What is Wobbletone?</summary>
-        <p><a href="https://wobbletone.com" target="_blank" rel="noopener">Wobbletone</a> is the sister app of Aimless. It's an image effects playground. Build a stack of effects, each with its own settings. Save effects stacks as Presets; these can be imported into Aimless as your own custom filters. You can also use Wobbletone to process images from the Gallery or Photos apps on your device.</p>
+        <p><a href="https://wobbletone.com" target="_blank" rel="noopener">Wobbletone</a> is the sister app of Aimless. It's an image effects playground. Build a stack of effects, each with its own settings.</p>
+        <p>Open an image on your phone, or computer. Create incredible images: from subtle tweaks to wild transformations and glitchy effects.</p>
+        <p>Save effects stacks as <strong>Presets</strong>; these can be imported into Aimless as your own custom filters.</p>
       </details>
       <details>
         <summary>How do I import my own filters?</summary>
-        <p>Tap the [+] at the end of the Filter rail on a walk's detail page to open the Filters sheet. Then select the Wobbletone preset file or paste the code from Wobbletone's Code tab. You can import all of your presets at the same time when you 'Export all' from Wobbletone. Importing again updates filters with the same name instead of adding copies.</p>
-        <p>You can also export filters you made in Aimless with the Surprise filter. Filters are saved as JSON files. Import and tweak them in Wobbletone, and share them with other aimless wanderers. Get Wobbletone at <a href="https://wobbletone.com" target="_blank" rel="noopener">wobbletone.com</a>.</p>
+        <p>Tap the <strong>[+]</strong> at the end of the Filter rail on a walk's detail page to open the Filters sheet. Then select the Wobbletone preset file or paste the code from Wobbletone's Code tab.</p>
+        <p>You can import all of your presets at the same time when you <strong>Export all</strong> from Wobbletone. Importing again updates filters with the same name instead of adding copies.</p>
+        <p>You can also export filters you made in Aimless with the <strong>Surprise</strong> filter. Filters are saved as <code>.json</code> files. Import and tweak them in Wobbletone, and share them with other aimless wanderers. Get Wobbletone at <a href="https://wobbletone.com" target="_blank" rel="noopener">wobbletone.com</a>.</p>
       </details>
       <details>
         <summary>How do I tidy the filter rail?</summary>
@@ -567,8 +582,8 @@
       </details>
       <details>
         <summary>Can I put a walk on my website or hosting service such as Neocities?</summary>
-        <p>Aimless makes it easy to publish to a website right from your phone. Each walk is a self-contained HTML file and so you can add it to a web server as-is. The walk images are included in the HTML file as base64 encoded data.</p>
-        <p>Open a walk from the Archive, tap export, then 'Your website'. Aimless asks for your site name once, then builds the files for you:</p>
+        <p>Aimless makes it easy to publish to a website right from your phone. Each walk is a self-contained HTML file and so you can add it to a web server as-is. The walk images are included in the HTML file as <code>base64</code> encoded data.</p>
+        <p>Open a walk from the Archive, tap <strong>export</strong>, then <strong>Your website</strong>. Aimless asks for your site name once, then builds the files for you:</p>
         <ul>
           <li>the HTML file of the walk</li>
           <li>a preview image that is displayed when you share the link</li>
@@ -576,19 +591,29 @@
           <li>a <code>feed.xml</code> file that lets people subscribe to your walks in a feed reader.</li>
         </ul>
         <p>If you add the walk to the Aimless webring (see below) then an additional file is created: <code>ring.json</code>.</p>
-        <p>Create a new folder named <code>aimless</code> in the root of your web server, for example <code>yoursite.neocities.org/aimless/</code>. Upload all the files to the aimless folder of your website. Your walk is now live. Tap the 'Share link' button to open the share sheet of your phone. This is the best way to share your walk.</p>
+        <p>Create a new folder named <code>aimless</code> in the root of your web server, for example <code>yoursite.neocities.org/aimless/</code>. Upload all the files to the aimless folder of your website. Your walk is now live.</p>
+        <p>Sharing your published walk page is the best way to share:</p>
+        <ul>
+          <li>Tap the <strong>Share link</strong> button to open the share sheet of your phone, or</li>
+          <li>paste the URL link into a message, or</li>
+          <li>use the browser share menu.</li>
+        </ul>
         <p>The next time you upload a walk, replace or overwrite the existing <code>feed.xml</code>, <code>index.html</code>, and <code>ring.json</code> files.</p>
         <p>If you don't add the aimless files to the aimless folder then links get broken. For example, the link preview of a walk will not display the image. Keep everything together in the <code>aimless</code> folder.</p>
         <p><a href="https://neocities.org" target="_blank" rel="noopener">Neocities</a> is a good option for a free website hosting service. <a href="https://docs.github.com/en/pages/quickstart" target="_blank" rel="noopener">GitHub Pages</a> is another option. Any web hosting service will work.</p>
-        <p>If you make edits to your walk in Aimless after publishing it, then tap export &gt;&gt;&gt; 'Your website' again to open the 'Manage web page' sheet. Tap 'Rebuild files' and then re-upload the files to your website.</p>
+        <p>If you make edits to your walk in Aimless after publishing it, then tap export &gt;&gt;&gt; <strong>Your website</strong> again to open the <strong>Manage web page</strong> sheet. Tap <strong>Rebuild files</strong> and then re-upload the files to your website.</p>
       </details>
       <details>
         <summary>How can I remove a published walk from its web server?</summary>
-        <p>Go to the export menu for that walk (export &gt;&gt;&gt; Your website) to open 'Manage web page'. Tick 'Hide from the site index', then tap Update index - this regenerates the <code>index.html</code> and <code>feed.xml</code> files without that walk, plus <code>ring.json</code> if you have walks in the webring (they download to your phone). Upload the regenerated files to your web server to replace the current ones. Then, still in your web server file browser, delete the walk's HTML file and its share-image JPG file, you can identify them by the walk's slug and date in the filenames.</p>
+        <p>Go to the export menu for that walk (export &gt;&gt;&gt; Your website) to open the <strong>Manage web page</strong> sheet. Tick <strong>Hide from the site index</strong>, then tap <strong>Update index</strong>. This regenerates the <code>index.html</code> and <code>feed.xml</code> files without that walk, plus <code>ring.json</code> if you have walks in the webring. The files will download to your phone.</p>
+        <p>Upload the regenerated files to your web server to replace the current ones.</p>
+        <p>Then, still in your web server file browser, delete the walk's HTML file and its share-image JPG file, you can identify them by the walk's slug and date in the filenames.</p>
       </details>
       <details>
         <summary>What is the webring and how do I join?</summary>
-        <p>The Aimless webring is a community of aimless wanderers who share their walks on the web. Tap 'Join webring'. This generates a pre-filled email to the webring maintainer with your website details. Once accepted you will be added to the webring and your walks will be displayed on the webring website if you check the 'Add to the Aimless webring' option when publishing. The webring syncs daily, new walks are then included, so it is not real-time.</p>
+        <p>The Aimless webring is a community of aimless wanderers who share their walks on the web.</p>
+        <p>Tap <strong>Join webring</strong>. This generates a pre-filled email to the webring maintainer with your website details. Once accepted you will be added to the webring and all your future walks will be included if you check the <strong>Add to the Aimless webring</strong> option when publishing.</p>
+        <p>The webring syncs daily, new walks are then included, so it is not real-time.</p>
         <p>Your published walks will show the webring navigation links in the footer: previous, next, random, etc.</p>
       </details>
       <details>
@@ -596,8 +621,8 @@
         <p>Lightly, by hand. Every site is added by the maintainer after a join request, and each walk lives on its maker's own website - the ring only links. A site or a walk can be removed at any time. To report one, email contact@aimless.earth.</p>
       </details>
       <details>
-        <summary>How does a walk leave the webring?</summary>
-        <p>Rebuild the files after unchecking the "Include in the webring" option, and upload the new files, including <code>ring.json</code>. The walk drops off the ring's list at the next daily check, and any old links to it land on a gentle waiting page, never an error.</p>
+        <summary>How do I remove a walk from the webring?</summary>
+        <p>Rebuild the files after unchecking the <strong>Include in the webring</strong> option, and upload the new files, including <code>ring.json</code>. The walk drops off the ring's list at the next daily check, and any old links to it land on a gentle waiting page, never an error.</p>
         <p>Deleting the page from your site works too, but upload the updated <code>ring.json</code> as well, or the ring may keep pointing at it for a day.</p>
       </details>
       <details>
@@ -606,15 +631,15 @@
       </details>
       <details>
         <summary>Where did the idea for Aimless come from, and who made it?</summary>
-        <p>Aimless was created by Robert Stanley, a creative technologist and photographer based in New York. Find out more at <a href="https://aimless.earth/about" target="_blank" rel="noopener">https://aimless.earth/about</a>.</p>
+        <p>Aimless was created by Robert Stanley, a creative technologist and photographer based in New York. Find out more at <a href="./about.html">About Aimless</a>.</p>
       </details>
       <details>
         <summary>A 'blank' walk appeared on my walk index page, how do I remove it?</summary>
-        <p>If your walk publishing workflow is interrupted it is possible that a phantom entry gets added to the index. Check the Archive and delete any walks you do not want to keep. Then in the 'Manage web page' screen tap 'Update index' and re-upload the generated files.</p>
+        <p>If your walk publishing workflow is interrupted it is possible that a phantom entry gets added to the index. Check the <strong>Archive</strong> and delete any walks you do not want to keep. Then in the <strong>Manage web page</strong> screen tap <strong>Update index</strong> and re-upload the generated files.</p>
       </details>
       <details>
         <summary>Can I end a walk early?</summary>
-        <p>Yes, there is a 'Give up' button on the walk screen. If you have captured at least one photo then your walk will be saved in the Archive.</p>
+        <p>Yes, there is a <strong>Give up</strong> button on the walk screen. If you have captured at least one photo then your walk will be saved in the Archive.</p>
       </details>
       <details>
         <summary>Why is the compass arrow wrong?</summary>
@@ -622,11 +647,11 @@
       </details>
       <details>
         <summary>Do tall buildings affect GPS accuracy?</summary>
-        <p>Aye, tall buildings can affect GPS accuracy. GPS signals can be blocked or reflected by buildings, which can cause the GPS to be less accurate. When using Aimless in a dense urban environment make the most of open areas with clear sight lines to the sky when you can.</p>
+        <p>GPS signals can be blocked or reflected by buildings. When using Aimless in a dense urban environment make the most of open areas with clear sight lines to the sky when you can.</p>
       </details>
       <details>
         <summary>How can people follow my walks and how can I follow others?</summary>
-        <p>Use a feed reader app, for example <a href="https://feedzero.app" target="_blank" rel="noopener">Feed Zero</a>. The RSS feed links are in the footer of the walk pages. Also share your walks to your social media accounts when you publish, use the #aimlesswalk hashtag.</p>
+        <p>Use a feed reader app, for example <a href="https://feedzero.app" target="_blank" rel="noopener">Feed Zero</a>. The RSS feed link is in the footer of the walk pages. Also share your walks to your social media accounts when you publish, use the #aimlesswalk hashtag.</p>
       </details>
       <details>
         <summary>How do I get in touch and send feedback?</summary>
@@ -868,17 +893,17 @@
   <div id="profile-overlay" hidden>
     <div id="profile-box" role="dialog" aria-modal="true" aria-labelledby="profile-heading">
       <div class="publish-heading" id="profile-heading">Creator profile</div>
-      <p class="row-sub profile-intro">Shown on your walk pages. Changes apply to future builds.</p>
+      <p class="row-sub profile-intro">Shown on your walk pages. All fields are optional. Changes apply to future builds. Your creator profile can be shown or excluded from walk pages during the export process.</p>
       <div class="publish-group">
-        <label class="publish-row" for="profile-name"><span class="row-title">Display name</span><span class="row-sub">The heading at the top of your walk pages.</span></label>
+        <label class="publish-row" for="profile-name"><span class="row-title">Display title</span><span class="row-sub">The heading at the top of your walk pages.</span></label>
         <input id="profile-name" type="text" maxlength="40" autocomplete="off" spellcheck="false">
       </div>
       <div class="publish-group">
-        <label class="publish-row" for="profile-bio-heading"><span class="row-title">Bio heading</span><span class="row-sub">Optional. A small heading above your about line.</span></label>
+        <label class="publish-row" for="profile-bio-heading"><span class="row-title">About heading</span><span class="row-sub">A heading for your About section (40 characters max).</span></label>
         <input id="profile-bio-heading" type="text" maxlength="40" autocomplete="off" spellcheck="false" placeholder="e.g. About Me, Bio, Who am I?, etc">
       </div>
       <div class="publish-group">
-        <label class="publish-row" for="profile-bio"><span class="row-title">About</span><span class="row-sub">A short line under your walk.</span></label>
+        <label class="publish-row" for="profile-bio"><span class="row-title">About</span><span class="row-sub">A few words (140 characters max).</span></label>
         <div class="publish-field">
           <textarea id="profile-bio" rows="3" maxlength="140"></textarea>
           <div class="publish-count" id="profile-bio-count">0/140</div>
