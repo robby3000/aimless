@@ -74,7 +74,7 @@ body > header {
   color: var(--fg);
 }
 .logo span { color: var(--accent); }
-.header-about { display: none; color: var(--fg-dim); font-size: 0.9rem; }
+.header-about { display: none; color: var(--fg); font-size: 0.9rem; text-decoration: none; }
 body:has(#screen-info.active) .header-about { display: inline; }
 /* Detail screen drops the header: the artifact frame keeps a uniform
    teal border on all four sides, gaining a row of viewport. */
@@ -769,7 +769,7 @@ body.walk-focused { background: #000; }
 .info-content p { color: var(--fg-dim); font-size: 0.95rem; }
 .info-content details { border-bottom: 1px solid var(--surface); padding: 6px 0; }
 .info-content summary { cursor: pointer; font-size: 0.95rem; font-weight: 600; padding: 4px 0; }
-.info-content a { color: var(--accent); }
+.info-content a { color: var(--fg); }
 .info-content details p { margin: 6px 0; }
 .info-content code { color: var(--fg); }
 .info-content ul { color: var(--fg-dim); font-size: 0.95rem; padding-left: 20px; margin: 6px 0; }
