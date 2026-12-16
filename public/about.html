@@ -2,7 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#062a35">
+<link rel="stylesheet" href="./style.css">
 <title>About Aimless</title>
 <meta name="description" content="Follow an arrow, walk to random waypoints. At each one: a verse drawn from that exact location, and one photograph. Come back with a story.">
 <link rel="icon" href="./icons/favicon-16.png" type="image/png" sizes="16x16">
@@ -16,34 +18,22 @@
 -->
 <style>
 :root {
-  --bg: #062a35;
+  /* Shared palette and fonts come from style.css (linked above); these
+     are the about-page-only extras. */
   --bg-2: #0a3240;
-  --fg: #e6f7f9;
-  --fg-dim: #9fc6cf;
-  --fg-faint: #5f8a95;
-  --rule: rgba(178, 224, 230, 0.14);
-  --trace: #7ab8ff;
   --plan: #54727c;
-  --coral: #ff7f6b;
-  --serif: Georgia, 'Times New Roman', serif;
   --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
-  --mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
 }
-* { margin: 0; padding: 0; box-sizing: border-box; }
 html { background: var(--bg); color: var(--fg); font-family: var(--sans); font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased; scroll-behavior: smooth; }
 a { color: inherit; }
 img { display: block; max-width: 100%; }
 .wrap { max-width: 1160px; margin: 0 auto; padding: 0 56px; }
 
-/* ---------- Top bar (as landing page) ---------- */
-.bar { position: fixed; inset: 0 0 auto 0; z-index: 20; display: flex; align-items: center; justify-content: space-between; padding: 22px 36px 34px; pointer-events: none; background: linear-gradient(var(--bg) 55%, rgba(6, 42, 53, 0)); }
+/* ---------- Top bar ----------
+   Shared look comes from .topbar in style.css; .bar only fixes it as an
+   overlay that lets clicks through its padding zone. */
+.bar { position: fixed; inset: 0 0 auto 0; z-index: 20; pointer-events: none; }
 .bar > * { pointer-events: auto; }
-.word { font-size: 1.15rem; font-weight: 600; letter-spacing: 0.03em; display: flex; align-items: center; gap: 9px; text-decoration: none; }
-.word img { width: 26px; height: 26px; }
-.word .dot { color: var(--coral); }
-.bar nav { display: flex; gap: 26px; font-size: 0.7rem; letter-spacing: 0.18em; text-transform: uppercase; }
-.bar nav a { color: var(--fg-dim); text-decoration: none; }
-.bar nav a:hover, .bar nav a.on { color: var(--fg); }
 
 /* ---------- Opening ---------- */
 .open { padding: 150px 0 90px; }
@@ -62,17 +52,17 @@ h1 em { color: var(--trace); }
 
 /* ---------- Body: route rail + prose ---------- */
 .body { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: clamp(40px, 6vw, 96px); border-top: 1px solid var(--rule); }
-.rail { position: sticky; top: 0; align-self: start; height: 100vh; height: 100svh; display: flex; align-items: center; }
-.rail ol { list-style: none; position: relative; padding-left: 26px; }
-.rail ol::before { content: ""; position: absolute; left: 5px; top: 10px; bottom: 10px; border-left: 1px dashed var(--plan); }
-.rail li { position: relative; padding: 9px 0; }
-.rail li::before { content: ""; position: absolute; left: -25px; top: 50%; width: 9px; height: 9px; margin-top: -4.5px; border-radius: 50%; background: var(--fg); opacity: 0.22; transition: opacity 0.4s, background 0.4s, transform 0.4s; }
-.rail li.seen::before { opacity: 0.7; }
-.rail li.now::before { background: var(--coral); opacity: 1; transform: scale(1.35); }
-.rail a { text-decoration: none; font-size: 0.86rem; color: var(--fg-faint); transition: color 0.3s; }
-.rail li.seen a { color: var(--fg-dim); }
-.rail li.now a { color: var(--fg); }
-.rail a:hover { color: var(--fg); }
+.siderail { position: sticky; top: 0; align-self: start; height: 100vh; height: 100svh; display: flex; align-items: center; }
+.siderail ol { list-style: none; position: relative; padding-left: 26px; }
+.siderail ol::before { content: ""; position: absolute; left: 5px; top: 10px; bottom: 10px; border-left: 1px dashed var(--plan); }
+.siderail li { position: relative; padding: 9px 0; }
+.siderail li::before { content: ""; position: absolute; left: -25px; top: 50%; width: 9px; height: 9px; margin-top: -4.5px; border-radius: 50%; background: var(--fg); opacity: 0.22; transition: opacity 0.4s, background 0.4s, transform 0.4s; }
+.siderail li.seen::before { opacity: 0.7; }
+.siderail li.now::before { background: var(--accent); opacity: 1; transform: scale(1.35); }
+.siderail a { text-decoration: none; font-size: 0.86rem; color: var(--fg-faint); transition: color 0.3s; }
+.siderail li.seen a { color: var(--fg-dim); }
+.siderail li.now a { color: var(--fg); }
+.siderail a:hover { color: var(--fg); }
 
 .prose { padding: 40px 0 28px; }
 .chapter { padding: 90px 0; border-bottom: 1px solid var(--rule); scroll-margin-top: 40px; }
@@ -148,12 +138,11 @@ h3 { font-family: var(--serif); font-weight: 400; font-size: 1.35rem; line-heigh
 
 @media (max-width: 900px) {
   .wrap { padding: 0 32px; }
-  .bar { padding: 18px 24px 30px; }
   .open { padding-top: 110px; }
   .open .wrap { grid-template-columns: 1fr; }
   .open svg { order: -1; max-width: 200px; margin: 0; }
   .body { grid-template-columns: 1fr; }
-  .rail { display: none; }
+  .siderail { display: none; }
   .cards { grid-template-columns: 1fr; max-width: 22em; }
   .lp-foot { grid-template-columns: 1fr; gap: 40px; }
   .lp-recent { grid-template-columns: 1fr 1fr; }
@@ -175,8 +164,8 @@ h3 { font-family: var(--serif); font-weight: 400; font-size: 1.35rem; line-heigh
 </head>
 <body>
 
-<header class="bar">
-  <a class="word" href="./"><img src="./icons/icon-00bfff.svg" alt=""><span>Aimless<span class="dot">.</span></span></a>
+<header class="bar topbar">
+  <a class="topbar-word" href="./"><img src="./icons/icon-00bfff.svg" alt=""><span>Aimless<span class="dot">.</span></span></a>
   <nav><a href="./">Home</a><a class="on" href="./about.html">About</a></nav>
 </header>
 
@@ -198,7 +187,7 @@ h3 { font-family: var(--serif); font-weight: 400; font-size: 1.35rem; line-heigh
 
 <div class="wrap">
   <div class="body">
-    <nav class="rail" aria-label="Sections">
+    <nav class="siderail" aria-label="Sections">
       <ol>
         <li><a href="#top">Intro</a></li>
         <li><a href="#experiment">An experiment</a></li>
@@ -353,7 +342,7 @@ h3 { font-family: var(--serif); font-weight: 400; font-size: 1.35rem; line-heigh
 
   // The rail is the page's route: sections behind you are "seen", the one
   // you're reading is "now" (coral).
-  var items = Array.prototype.slice.call(document.querySelectorAll('.rail li'));
+  var items = Array.prototype.slice.call(document.querySelectorAll('.siderail li'));
   var chapters = Array.prototype.slice.call(document.querySelectorAll('[data-rail]'));
   function mark(id) {
     var idx = chapters.findIndex(function (c) { return c.id === id; });
