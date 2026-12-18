@@ -7,7 +7,7 @@
   <script type="module">document.querySelector('meta[name="theme-color"]').content = getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();</script>
   <!-- rewritten by scripts/stamp-sw.mjs alongside the sw.js cache name;
        excluded from the fingerprint by normalization (see stamp-sw.mjs) -->
-  <meta name="aimless-build" content="aimless-v0.2.0-71f5e3ca">
+  <meta name="aimless-build" content="aimless-v0.2.0-3f26c14b">
   <meta name="description" content="Follow an arrow, walk to random waypoints. At each one: a verse drawn from that exact location, and one photograph. Come back with a story.">
   <!-- Share card for aimless.earth links. og:image must be absolute:
        crawlers do not resolve relative paths, and the all-relative
@@ -471,17 +471,17 @@
   <!-- Info screen -->
   <section id="screen-info" class="screen">
     <div class="info-content">
-      <p><strong>TL;DR</strong> - install, follow the arrow, take photos at each waypoint, go home, choose a skin and image effects for your keepsake web page, publish and share.</p>
+      <p><strong>TL;DR</strong> - install, follow the arrow, take photos at each waypoint, go home, choose a skin and image effects for your keepsake, publish and share.</p>
       <h2>How Aimless works</h2>
       <p>It's a walk with random waypoints, so every walk is different. Follow the arrow and when you reach a waypoint you can take a photo.</p>
-      <p>If you select a voice for your walk you will receive a verse at each stop. The GPS coordinates of the waypoint are used to seed the generated verse.</p>
+      <p>If you select a voice for your walk you will receive a verse at each stop. The GPS coordinates of the waypoints are used to seed the generated verses.</p>
       <p>At the end of the walk you receive a keepsake of your walk that shows your route together with the photos and verses of each waypoint. You can share and publish your walks.</p>
-      <p>Think of it as a machine for creativity and random exploration, and occasional serendipity.</p>
+      <p>Think of it as a machine for random exploration, creativity, and occasional serendipity.</p>
       <h2>Starting</h2>
       <p>Choose your settings, face the direction you'd like to drift, and press <strong>go</strong>. The first waypoint lands roughly ahead of you.</p>
-      <p>The Aimless app is not run from a server, it does not need an internet connection.</p>
+      <p>The Aimless app is not run from a server, it doesn't need an internet connection.</p>
       <h2>During</h2>
-      <p>When you take a photo at a waypoint you can <strong>Retry (Retake)</strong> if you think you can get a better shot. You can tap <strong>Close as I can get</strong> at any time if you are unable to reach a waypoint and take the photo from that location.</p>
+      <p>When you take a photo at a waypoint you can <strong>Retry (Retake)</strong> if you think you can get a better shot. You can tap <strong>Close as I can get</strong> at any time if you are unable to reach a waypoint, then take the photo from your current location.</p>
       <p>The final waypoint will not be too far away from your starting point. When the walk finishes the <strong>Back to start</strong> button points a compass arrow at your starting point, and <strong>I'm back</strong> ends it.</p>
       <h2>After</h2>
       <p>Your walk is stored in the <strong>Archive</strong>, exporting gives you a self-contained HTML artifact that you can download or share. You can style it by choosing a skin and adding filter effects to the photos.</p>
@@ -508,7 +508,7 @@
       <details>
         <summary>How do I install it?</summary>
         <p><strong>Chrome on Android:</strong> tap the &#8942; menu, then <strong>Add to Home screen</strong> or <strong>install app</strong>.</p>
-        <p><strong>Safari on iPhone:</strong> tap Share, then <strong>Add to Home Screen</strong>. After that, always open Aimless from its icon.</p>
+        <p><strong>Safari on iPhone:</strong> tap the browser's share icon, then <strong>Add to Home Screen</strong>. After that, always open Aimless from its icon.</p>
       </details>
       <details>
         <summary>Which permissions matter?</summary>
@@ -530,7 +530,7 @@
         <p>Aimless is a browser-based app. Your walks are stored locally on your phone. Walks can get deleted if website data is cleared or if the app is uninstalled. To preserve your walks do the following:</p>
         <ul>
           <li>Install Aimless to your home screen.</li>
-          <li>Regularly back up your walks by tapping the <strong>Back up</strong> button in the Archive. This creates a JSON file that contains all your walks, photos, and saved filters. <strong>Restore</strong> brings them back, which is also how everything moves to a new phone.</li>
+          <li>Regularly back up your walks by tapping the <strong>Back up</strong> button in the Archive. This creates a <code>.json</code> file that contains all your walks, photos, and saved filters. <strong>Restore</strong> brings them back, which is also how everything moves to a new phone.</li>
         </ul>
       </details>
       <details>
@@ -567,7 +567,7 @@
       </details>
       <details>
         <summary>What is Wobbletone?</summary>
-        <p><a href="https://wobbletone.com" target="_blank" rel="noopener">Wobbletone</a> is the sister app of Aimless. It's an image effects playground. Build a stack of effects, each with its own settings.</p>
+        <p><a href="https://wobbletone.com" target="_blank" rel="noopener">Wobbletone</a> is the sister app of Aimless. It's a free image effects playground. Build a stack of effects, each with its own settings.</p>
         <p>Open an image on your phone, or computer. Create incredible images: from subtle tweaks to wild transformations and glitchy effects.</p>
         <p>Save effects stacks as <strong>Presets</strong>; these can be imported into Aimless as your own custom filters.</p>
       </details>
