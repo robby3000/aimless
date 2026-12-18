@@ -21,7 +21,11 @@ import { bounds } from './geo.js';
  * the done screen's draw-on).
  */
 export function traceSVG(plan, trace, colors = {}, { animate = true, gate = false, scope = '' } = {}) {
-  const { planStroke = '#333', traceStroke = '#7ab8ff', originFill = '#7ab8ff', stopFill = '#e8e8e8' } = colors;
+  // Defaults follow the live design tokens so generated SVGs track :root;
+  // hex fallbacks keep the function usable where no DOM exists (tests).
+  const css = typeof getComputedStyle === 'function' ? getComputedStyle(document.documentElement) : null;
+  const tok = (name, fallback) => (css && css.getPropertyValue(name).trim()) || fallback;
+  const { planStroke = tok('--plan', '#54727c'), traceStroke = tok('--trace', '#7ab8ff'), originFill = tok('--trace', '#7ab8ff'), stopFill = tok('--fg', '#e8e8e8') } = colors;
   const pts = [plan.origin, ...plan.stops];
   const all = [...trace, ...pts];
   const b = bounds(all);

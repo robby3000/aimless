@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#062a35">
+<meta name="theme-color" content="#343427">
+<script type="module">document.querySelector('meta[name="theme-color"]').content = getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();</script>
 <link rel="stylesheet" href="./style.css">
 <title>About Aimless</title>
 <meta name="description" content="Follow an arrow, walk to random waypoints. At each one: a verse drawn from that exact location, and one photograph. Come back with a story.">
@@ -35,11 +36,13 @@ h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(2.6rem, 5.4vw
 h1 em { color: var(--trace); }
 .lead { font-size: 1.16rem; line-height: 1.65; max-width: 32em; text-wrap: pretty; }
 .lead + .lead { margin-top: 16px; color: var(--fg-dim); font-size: 1.06rem; }
-.open a { color: var(--trace); text-decoration: none; border-bottom: 1px solid rgba(122, 184, 255, 0.35); }
+.open a { color: var(--trace); text-decoration: none; border-bottom: 1px solid color-mix(in srgb, var(--trace) 35%, transparent); }
 .open a:hover { border-bottom-color: var(--trace); }
 .open svg { width: 100%; max-width: 340px; height: auto; margin-left: auto; display: block; overflow: visible; cursor: pointer; }
-.tr-line { stroke-dasharray: 1; stroke-dashoffset: 1; animation: tr-draw 5s ease-in-out 0.25s forwards; }
-.tr-dot { opacity: 0; animation: tr-pop 0.35s ease-out forwards; }
+.tr-plan { stroke: var(--plan); }
+.tr-line { stroke: var(--trace); stroke-dasharray: 1; stroke-dashoffset: 1; animation: tr-draw 5s ease-in-out 0.25s forwards; }
+.tr-dot { fill: var(--fg); opacity: 0; animation: tr-pop 0.35s ease-out forwards; }
+.tr-origin { fill: var(--trace); }
 @keyframes tr-draw { to { stroke-dashoffset: 0; } }
 @keyframes tr-pop { to { opacity: var(--o, 1); } }
 
@@ -65,7 +68,7 @@ h3 { font-family: var(--serif); font-weight: 400; font-size: 1.35rem; line-heigh
 .chapter > p { max-width: 36em; font-size: 1.06rem; color: var(--fg-dim); text-wrap: pretty; }
 .chapter > p + p { margin-top: 16px; }
 .chapter p strong { color: var(--fg); font-weight: 500; }
-.prose a { color: var(--trace); text-decoration: none; border-bottom: 1px solid rgba(122, 184, 255, 0.35); }
+.prose a { color: var(--trace); text-decoration: none; border-bottom: 1px solid color-mix(in srgb, var(--trace) 35%, transparent); }
 .prose a:hover { border-bottom-color: var(--trace); }
 .sub { font-family: var(--serif); font-style: italic; font-size: 1.22rem; color: var(--fg) !important; margin-top: -14px; margin-bottom: 24px; }
 
@@ -87,7 +90,7 @@ h3 { font-family: var(--serif); font-weight: 400; font-size: 1.35rem; line-heigh
 
 /* QR tile */
 .get { margin-top: 36px; display: flex; gap: 26px; align-items: center; }
-.qr-tile { flex: none; width: 128px; height: 128px; background: var(--fg); border-radius: 8px; padding: 5px 5px 12px; }
+.qr-tile { flex: none; width: 128px; height: 128px; background: var(--fg); border-radius: var(--radius); padding: 5px 5px 12px; }
 .qr { width: 100%; height: 100%; display: block; }
 .qr path { fill: var(--bg); }
 .get .big { color: var(--fg); font-size: 1.06rem; }
@@ -96,7 +99,7 @@ h3 { font-family: var(--serif); font-weight: 400; font-size: 1.35rem; line-heigh
 /* CTA + buttons */
 .cta-q { font-family: var(--serif); font-size: 1.3rem !important; color: var(--fg) !important; margin-top: 40px !important; }
 .btn-row { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
-.btn-row a.solid { border-radius: 999px; padding: 8px 18px; font-size: 0.92rem; font-weight: 600; background: var(--fg); color: var(--bg); border-bottom: 0 !important; }
+.btn-row a.solid { border-radius: var(--radius); padding: 8px 18px; font-size: 0.92rem; font-weight: 600; background: var(--fg); color: var(--bg); border-bottom: 0 !important; }
 .btn-row a.solid:hover { background: var(--trace); }
 .kofi { margin-top: 26px; }
 .kofi a { border-bottom: 0 !important; }
@@ -106,7 +109,7 @@ h3 { font-family: var(--serif); font-weight: 400; font-size: 1.35rem; line-heigh
 .lp-recent { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin: 40px 0 0; }
 .lp-recent a { text-decoration: none; display: block; border-bottom: 0 !important; }
 .lp-recent img { width: 100%; aspect-ratio: 1200 / 630; object-fit: cover; border-radius: 2px; border: 1px solid var(--rule); transition: transform 0.4s ease, border-color 0.4s; }
-.lp-recent a:hover img { transform: translateY(-3px); border-color: rgba(122, 184, 255, 0.5); }
+.lp-recent a:hover img { transform: translateY(-3px); border-color: color-mix(in srgb, var(--trace) 50%, transparent); }
 .lp-recent .lp-seed { font-family: var(--mono); font-size: 0.8rem; color: var(--trace); margin-top: 10px; }
 .lp-recent .lp-date { font-size: 0.78rem; color: var(--fg-faint); }
 .lp-textlink { display: inline-block; margin-top: 24px; font-family: var(--serif); font-style: italic; font-size: 1.15rem; }
@@ -116,8 +119,6 @@ h3 { font-family: var(--serif); font-weight: 400; font-size: 1.35rem; line-heigh
 .lp-foot { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 72px; max-width: 1160px; margin: 0 auto; }
 .lp-letter h3 { font-family: var(--serif); font-weight: 400; font-size: 1.5rem; margin: 0 0 6px; }
 .lp-letter p { color: var(--fg-dim); font-size: 0.95rem; margin: 0 0 18px; }
-.lp-sub { display: inline-block; margin-top: 6px; padding: 11px 18px; background: var(--fg); color: var(--bg); border-radius: 6px; font-weight: 600; font-size: 0.9rem; text-decoration: none; }
-.lp-sub:hover { background: #fff; }
 .lp-channels { list-style: none; margin: 0; padding: 0; columns: 2; column-gap: 40px; }
 .lp-channels li { break-inside: avoid; padding: 7px 0; border-bottom: 1px solid var(--rule); font-size: 0.95rem; display: flex; justify-content: space-between; gap: 12px; }
 .lp-channels a { color: var(--fg); text-decoration: none; border-bottom: 0 !important; }
@@ -171,9 +172,9 @@ h3 { font-family: var(--serif); font-weight: 400; font-size: 1.35rem; line-heigh
       <p class="lead">I wanted a way to turn these ideas into something tangible and easy to use. So I built Aimless, a little mechanism for introducing randomness into everyday life.</p>
     </div>
     <svg id="trace" viewBox="0 0 300 300" width="300" height="300" aria-label="The shape of a walk">
-      <path d="M22.5,40.4 L118.8,48.1 L90.8,91.1 L112.8,148.7 L223.9,126.4 L201.9,210.0 L257.9,260.5 L137.3,225.9" fill="none" stroke="#54727c" stroke-width="1" stroke-dasharray="3,3"/>
-      <path class="tr-line" pathLength="1" d="M22.5,40.4 L30.8,48.5 L76.5,36.0 L110.0,44.1 L120.4,59.8 L115.6,80.2 L109.3,88.8 L97.1,87.2 L97.5,91.6 L95.9,86.4 L95.4,90.3 L112.6,96.1 L127.8,121.4 L136.0,119.8 L146.7,127.9 L115.2,150.6 L149.0,128.0 L164.7,139.1 L190.4,112.5 L199.3,122.4 L222.8,118.9 L214.2,157.3 L183.5,175.1 L179.9,195.6 L186.9,202.8 L200.2,202.6 L181.5,213.6 L210.9,236.3 L242.7,235.0 L251.5,242.6 L254.7,234.5 L269.7,236.2 L276.2,250.7 L270.8,264.0 L277.5,246.6 L268.1,235.8 L208.0,236.2 L183.8,219.0 L145.5,239.6 L131.2,241.8 L128.6,236.7 L135.9,238.1 L90.8,258.6" fill="none" stroke="#7ab8ff" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-      <circle class="tr-dot" style="--o:1;animation-delay:4.25s" cx="22.5" cy="40.4" r="5" fill="#7ab8ff"/><circle class="tr-dot" style="--o:0.7;animation-delay:4.37s" cx="118.8" cy="48.1" r="4" fill="#e6f7f9"/><circle class="tr-dot" style="--o:0.7;animation-delay:4.49s" cx="90.8" cy="91.1" r="4" fill="#e6f7f9"/><circle class="tr-dot" style="--o:0.7;animation-delay:4.61s" cx="112.8" cy="148.7" r="4" fill="#e6f7f9"/><circle class="tr-dot" style="--o:0.7;animation-delay:4.73s" cx="223.9" cy="126.4" r="4" fill="#e6f7f9"/><circle class="tr-dot" style="--o:0.7;animation-delay:4.85s" cx="201.9" cy="210.0" r="4" fill="#e6f7f9"/><circle class="tr-dot" style="--o:0.7;animation-delay:4.97s" cx="257.9" cy="260.5" r="4" fill="#e6f7f9"/><circle class="tr-dot" style="--o:0.7;animation-delay:5.09s" cx="137.3" cy="225.9" r="4" fill="#e6f7f9"/>
+      <path d="M22.5,40.4 L118.8,48.1 L90.8,91.1 L112.8,148.7 L223.9,126.4 L201.9,210.0 L257.9,260.5 L137.3,225.9" class="tr-plan" fill="none" stroke-width="1" stroke-dasharray="3,3"/>
+      <path class="tr-line" pathLength="1" d="M22.5,40.4 L30.8,48.5 L76.5,36.0 L110.0,44.1 L120.4,59.8 L115.6,80.2 L109.3,88.8 L97.1,87.2 L97.5,91.6 L95.9,86.4 L95.4,90.3 L112.6,96.1 L127.8,121.4 L136.0,119.8 L146.7,127.9 L115.2,150.6 L149.0,128.0 L164.7,139.1 L190.4,112.5 L199.3,122.4 L222.8,118.9 L214.2,157.3 L183.5,175.1 L179.9,195.6 L186.9,202.8 L200.2,202.6 L181.5,213.6 L210.9,236.3 L242.7,235.0 L251.5,242.6 L254.7,234.5 L269.7,236.2 L276.2,250.7 L270.8,264.0 L277.5,246.6 L268.1,235.8 L208.0,236.2 L183.8,219.0 L145.5,239.6 L131.2,241.8 L128.6,236.7 L135.9,238.1 L90.8,258.6" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+      <circle class="tr-dot tr-origin" style="--o:1;animation-delay:4.25s" cx="22.5" cy="40.4" r="5"/><circle class="tr-dot" style="--o:0.7;animation-delay:4.37s" cx="118.8" cy="48.1" r="4"/><circle class="tr-dot" style="--o:0.7;animation-delay:4.49s" cx="90.8" cy="91.1" r="4"/><circle class="tr-dot" style="--o:0.7;animation-delay:4.61s" cx="112.8" cy="148.7" r="4"/><circle class="tr-dot" style="--o:0.7;animation-delay:4.73s" cx="223.9" cy="126.4" r="4"/><circle class="tr-dot" style="--o:0.7;animation-delay:4.85s" cx="201.9" cy="210.0" r="4"/><circle class="tr-dot" style="--o:0.7;animation-delay:4.97s" cx="257.9" cy="260.5" r="4"/><circle class="tr-dot" style="--o:0.7;animation-delay:5.09s" cx="137.3" cy="225.9" r="4"/>
     </svg>
   </div>
 </section>
