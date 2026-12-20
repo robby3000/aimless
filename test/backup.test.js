@@ -34,8 +34,8 @@ const FILTER = {
 };
 
 const SKIN = {
-  id: 'fieldnotes',
-  name: 'Field Notes',
+  id: 'testskin',
+  name: 'Test Skin',
   createdAt: 4000,
   css: '.stop { color: #111; }',
   icon: 'dark',

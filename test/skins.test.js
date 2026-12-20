@@ -12,18 +12,15 @@ test('skins have unique ids and non-empty names', () => {
   }
 });
 
-test('the named skins are present', () => {
-  const names = SKINS.map((s) => s.name);
-  for (const name of [
-    'Verdant', 'Neon', 'Old Skool', '1980s', 'Kitsch', 'Aquarium',
-    'Minimalist 1', 'Chapters', 'Carousel', 'Contact Sheet',
-  ]) {
-    assert.ok(names.includes(name), `missing skin ${name}`);
-  }
+test('built-in rail order, starting with the fallback skin', () => {
+  assert.deepEqual(SKINS.map(s => s.name), [
+    'Default', 'Old Skool', '1980s', 'Chapters', 'Minimalist 1', 'Slab',
+    'Carousel', 'Contact Sheet', 'Aquarium', 'Broadside', 'Gazette', 'Verso',
+  ]);
 });
 
 test('getSkin falls back to the default for unknown ids', () => {
-  assert.equal(getSkin('verdant').name, 'Verdant');
+  assert.equal(getSkin('broadside').name, 'Broadside');
   assert.equal(getSkin('nonsense'), SKINS[0]);
   assert.equal(getSkin(undefined), SKINS[0]);
 });
@@ -133,11 +130,45 @@ test('contact sheet reveals label surfaces bound to its radio state', () => {
   assert.ok(/label\.stop-back\s*{[^}]*display:\s*block/.test(cs.css), 'contact sheet must reveal .stop-back on the open card');
 });
 
-test('chapters and carousel wire the tap-to-enlarge photo hook', () => {
+test('Contact Sheet lets long captions scroll without a fixed tail or a full-screen close label', () => {
+  const { css } = getSkin('contactsheet');
+  assert.match(css, /label\.stop-back\s*\{[^}]*height:\s*48px/);
+  assert.match(css, /\.stop-body\s*\{[^}]*overflow-y:\s*auto[^}]*align-content:\s*safe center/);
+  assert.doesNotMatch(css, /\.myvoice-tail\s*\{[^}]*position:\s*fixed/);
+  assert.match(css, /\.stop-body:not\(:has\(\.photo-frame\)\) > \.card-text\s*\{[^}]*visibility:\s*visible/);
+});
+
+test('built-in photos do not rely on CSS filters stripped from exports', () => {
+  for (const skin of SKINS) {
+    assert.doesNotMatch(skin.css, /\.photo-frame[^{}]*\{[^}]*\bfilter\s*:/i, skin.id);
+  }
+});
+
+test('Gazette outcome text differs from the paper without badge backgrounds', () => {
+  const css = getSkin('gazette').css;
+  const colors = new Map([...css.matchAll(/--([\w-]+):\s*([^;]+);/g)].map(([, k, v]) => [k, v]));
+  for (const status of ['approached', 'missed']) {
+    const fg = colors.get(`badge-${status}-fg`);
+    const ink = fg?.replace(/var\(--([\w-]+)\)/, (_, key) => colors.get(key));
+    assert.match(ink, /^#[\da-f]{6}$/i);
+    assert.notEqual(ink, colors.get('bg'), status);
+  }
+});
+
+test('expanded photos account for all four detail insets and receive close taps', () => {
+  const css = readFileSync(new URL('../public/style.css', import.meta.url), 'utf8');
+  const rule = css.match(/#detail-content \.photo-frame\[data-stopseq\] > input\.zoom-open:checked ~ :not\(input\):not\(label\)\s*\{([^}]+)\}/);
+  assert.ok(rule);
+  assert.match(rule[1], /width:[^;]*--dc-left[^;]*--dc-right/);
+  assert.match(rule[1], /height:[^;]*--dc-top[^;]*--dc-bottom/);
+  assert.match(rule[1], /pointer-events:\s*auto/);
+});
+
+test('zoom skins wire the tap-to-enlarge photo hook', () => {
   // Expansion is driven by sibling selectors (input:checked ~ leaf), not
   // :has() — older Safari parses :has() but does not re-render it when the
   // :checked state flips, so a :has-driven zoom looks dead on tap there.
-  for (const id of ['chapters', 'carousel']) {
+  for (const id of ['chapters', 'carousel', 'verso', 'slab', 'broadside']) {
     const css = getSkin(id).css;
     assert.ok(css.includes('.zoom-open'), `${id} must surface .zoom-open`);
     assert.ok(css.includes('input.zoom-open:checked ~ :not(input):not(label)'), `${id} must expand the leaf on :checked`);

@@ -15,6 +15,25 @@ export const esc = (value) => String(value).replace(/&/g, '&amp;').replace(/"/g,
 const PHOTO_CSS = `.photo-frame { margin-top: 8px; border-radius: 8px; overflow: hidden; }
 .photo-frame img { display: block; width: 100%; height: auto; }`;
 
+// Scroll changes only the pause flag. The SVG's own clock draws the line
+// and pops the dots even if scrolling stops. Unsupported browsers play on load.
+const TRACE_CSS = `@media screen and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) and (animation-range: entry 0% entry 100%) {
+    @keyframes trace-entry {
+      from { --trace-entering: yes; }
+      to { --trace-entering: no; }
+    }
+    html .trace svg {
+      animation: trace-entry auto steps(1, end) both;
+      animation-timeline: var(--trace-timeline, view());
+      animation-range: entry 0% entry 100%;
+    }
+    @container style(--trace-entering: yes) {
+      html .trace .tr-line, html .trace .tr-dot { animation-play-state: paused; }
+    }
+  }
+}`;
+
 // The keepsake must contain no filter processing at all: baked images,
 // no `filter:` declarations. Skins may legitimately carry img filters
 // (e.g. oldskool's contrast bump) — strip them from the embedded CSS.
@@ -269,7 +288,7 @@ export async function buildHTMLExport(walk, photos, svgTrace, skinCss = '', icon
   // rules win on screen, before PRINT_CSS so the paper-safe colours always
   // win in print (browsers drop backgrounds when printing, and a dark
   // skin's pale text would otherwise come out invisible on white).
-  const embeddedCss = stripFilterDeclarations(`${BASE_CSS}\n${PHOTO_CSS}\n${skinCss}\n@media print {\n${PRINT_CSS}\n}`);
+  const embeddedCss = stripFilterDeclarations(`${BASE_CSS}\n${PHOTO_CSS}\n${skinCss}\n${TRACE_CSS}\n@media print {\n${PRINT_CSS}\n}`);
 
   // Published walks link their Neocities walk index from the footer: an
   // ordinary relative/absolute anchor, script-free, so visitors landing on

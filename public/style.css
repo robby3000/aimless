@@ -1204,25 +1204,20 @@ body > nav button.active {
   bottom: var(--dc-bottom, 0px);
   left: var(--dc-left, 0px);
 }
+/* A fixed image sized to 100% would ignore the far insets. Let the
+   expanded image take close taps even outside its original frame. */
+#detail-content .photo-frame[data-stopseq] > input.zoom-open:checked ~ :not(input):not(label) {
+  width: calc(100% - var(--dc-left, 0px) - var(--dc-right, 0px));
+  height: calc(100% - var(--dc-top, 0px) - var(--dc-bottom, 0px));
+  pointer-events: auto;
+}
 /* The expanded card's frame number goes fixed too — pin its corner. */
 #detail-content .stop[data-seq] > input.stop-open:checked ~ .stop-num {
   top: calc(var(--dc-top, 0px) + 16px);
   left: calc(var(--dc-left, 0px) + 20px);
 }
-/* The last card's My Voice tail is fixed too — keep it inside the
-   frame, clear of the rail. */
-#detail-content .myvoice-tail {
-  right: calc(var(--dc-right, 0px) + 20px) !important;
-  bottom: calc(var(--dc-bottom, 0px) + 20px) !important;
-}
-/* In-app the trace draw-on is JS-gated: the scroll-centre check in
-   showWalkDetail releases the emitted (paused) animation once the
-   slide is firmly centred on the snap axis. The skin's own release
-   paths — scroll-state queries, the view() scrub, the no-support
-   unpause — would fire too early or spend the draw at load, so the
-   timeline and play-state are pinned here until JS releases them.
-   releaseTrace uses inline !important, the only thing that outranks
-   this. Exports have no such gate; the skin CSS handles them. */
+/* Keep skin timelines from spending the draw before showWalkDetail
+   releases it. Standalone exports have a separate CSS entry trigger. */
 #detail-content .tr-line, #detail-content .tr-dot {
   animation-timeline: auto !important;
   animation-range: normal !important;

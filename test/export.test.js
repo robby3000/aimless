@@ -1,7 +1,9 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { buildHTMLExport, voiceName, formatWalkDate, parseMyVoiceText } from '../public/lib/export.js';
+import { traceSVG } from '../public/lib/markup.js';
 import { ogHeadHtml } from '../public/lib/publish.js';
+import { SKINS, getSkin, BASE_CSS, PRINT_CSS } from '../public/lib/skins.js';
 
 const WALK = {
   id: 'walk-1',
@@ -75,8 +77,9 @@ test('a walk given up on does not say "Walk ended early"', async () => {
 
 test('the summary does not include the "close as I can get" count', async () => {
   const html = await buildHTMLExport(WALK, [], '<svg></svg>');
-  assert.ok(!html.includes('close as I can get".'));
-  assert.ok(!html.includes('%)'));
+  const summary = html.match(/<div class="summary">([\s\S]*?)<\/div>/);
+  assert.ok(summary);
+  assert.doesNotMatch(summary[1], /close as I can get|%/);
 });
 
 test('the footer never carries a KML link (Neocities rejects .kml uploads)', async () => {
@@ -216,6 +219,34 @@ test('the title block is wrapped in a header element', async () => {
   const head = html.slice(html.indexOf('<header>'), html.indexOf('</header>'));
   assert.ok(head.includes('class="wordmark"') && head.includes('<h1>') && head.includes('class="seed"') && head.includes('class="summary"'));
   assert.ok(html.indexOf('</header>') < html.indexOf('<div class="trace">'), 'header must close before the trace');
+});
+
+test('every skin exports a timed draw with a script-free pause until entry', async () => {
+  for (const skin of SKINS) {
+    const svg = traceSVG(WALK, WALK.trace, skin.trace);
+    const html = await buildHTMLExport(WALK, [], svg, skin.css, skin.icon);
+    assert.doesNotMatch(html, /<script\b/i, skin.id);
+    assert.match(html, /animation:tr-draw /, skin.id);
+    assert.match(html, /animation:tr-pop /, skin.id);
+    assert.match(html, /html \.trace svg\s*\{[^}]*animation-range: entry 0% entry 100%/, skin.id);
+    assert.match(html, /@container style\([^)]+\)\s*\{\s*html \.trace \.tr-line,\s*html \.trace \.tr-dot\s*\{\s*animation-play-state: paused/, skin.id);
+    assert.doesNotMatch(html, /\.tr-line[^{}]*\{[^}]*animation-timeline:\s*view\(/, skin.id);
+    assert.match(html, /prefers-reduced-motion:reduce\),print\{\.tr-line\{stroke-dashoffset:0;animation:none/, skin.id);
+    if (skin.id === 'carousel') {
+      assert.match(html, /view-timeline:\s*--carousel-entry inline/);
+      assert.match(html, /--trace-timeline:\s*--carousel-entry/);
+    }
+  }
+});
+
+test('Slab overrides the black base heading colour for both creator headings', async () => {
+  const skin = getSkin('slab');
+  const html = await buildHTMLExport(WALK, [], '<svg></svg>', skin.css, skin.icon, {
+    profile: { bioHeading: 'Who', bio: 'Walker', links: [{ label: 'Site', url: 'https://example.org' }] },
+  });
+  assert.match(html, /<h2 class="creator-biohead">Who<\/h2>/);
+  assert.match(html, /<h2>Elsewhere<\/h2>/);
+  assert.match(html, /color: var\(--fg-dim\)[\s\S]*\.creator-biohead, \.creator-links h2\s*\{\s*color: inherit/);
 });
 
 test('walk intro renders escaped under the route, inside the trace block', async () => {
@@ -371,6 +402,21 @@ test('skin CSS precedes the print reset so paper output wins', async () => {
   const printAt = html.indexOf('@media print');
   assert.ok(skinAt > -1 && printAt > -1);
   assert.ok(skinAt < printAt, 'skin rules must come before the print block');
+});
+
+test('paper rules only apply to print, even for skins with existing media queries', async () => {
+  assert.ok(!BASE_CSS.includes(PRINT_CSS));
+  for (const skin of SKINS) {
+    const html = await buildHTMLExport(WALK, [], '<svg></svg>', skin.css, skin.icon);
+    const css = html.match(/<style>([\s\S]*?)<\/style>/)[1];
+    const start = css.indexOf(PRINT_CSS);
+    assert.ok(start > 0, skin.id);
+    assert.match(css.slice(0, start), /@media print\s*\{\s*$/, skin.id);
+    assert.match(css.slice(start + PRINT_CSS.length), /^\s*\}\s*$/, skin.id);
+  }
+  assert.match(PRINT_CSS, /\.stop,[^{]*\{[^}]*break-inside: avoid/);
+  assert.match(PRINT_CSS, /\.photo-frame > img\s*\{[^}]*position: static[^}]*height: auto[^}]*object-fit: contain/);
+  assert.doesNotMatch(PRINT_CSS, /\.status[^{]*\{[^}]*(?:display|color|opacity|font-size):/);
 });
 
 test('each photo source appears exactly once', async () => {

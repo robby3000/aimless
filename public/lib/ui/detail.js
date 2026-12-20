@@ -175,7 +175,8 @@ const detailRail = makeRail(railDetail, async (value) => {
       return;
     }
     currentSkin = value;
-    applySkin();
+    // Keep the outgoing layout intact until showWalkDetail captures it.
+    if (!currentDetailWalk) applySkin();
     savePrefs();
     // A purposeful selection persists onto the walk record — the
     // artifact keeps this skin until another is chosen here. The put
@@ -1082,26 +1083,66 @@ async function renderDetailPhoto(photo) {
 // whole set, and rendered canvases are shared with the export path.
 let detailRenderToken = 0;
 let detailObserver = null;
-// Snap-skin trace replay: the scroll listener armed by showWalkDetail,
-// held here so a rebuild can detach the one bound to dead nodes.
+// A rebuild must detach the listener bound to the previous trace.
 let traceScrollCheck = null;
-// A detail rebuild parks the viewport on the topmost visible stop — but
-// remounted photo frames start as small placeholders and grow as they
-// render, pushing that stop down. Keep the anchor alive through the lazy
-// fill: re-apply it after each render until the user scrolls themselves
-// (detected by scrollTop drifting from our last applied position).
+// Remember the layout actually on screen, not the rail's pending choice.
+let renderedSkin;
 let scrollAnchor = null;
+function atRestoredPosition() {
+  return scrollAnchor && detailContent.scrollTop === scrollAnchor.appliedTop &&
+    detailContent.scrollLeft === scrollAnchor.appliedLeft;
+}
+
+function visibleWaypoint() {
+  const port = detailContent.getBoundingClientRect();
+  const stops = [...detailContent.querySelectorAll('.stop')];
+  const zoom = detailContent.querySelector('.zoom-open:checked');
+  if (zoom) return zoom.closest('.stop');
+  const opened = detailContent.querySelector('.stop-open:checked ~ .stop-body');
+  if (opened && getComputedStyle(opened).position === 'fixed') return opened.closest('.stop');
+  // A short grid may show several rows at the same clamped scroll position.
+  if (atRestoredPosition()) return stops.find(stop => stop.dataset.seq === scrollAnchor.seq);
+  if (detailContent.scrollTop === 0 && detailContent.scrollLeft === 0) return null;
+  const band = detailContent.querySelector('.trace svg');
+  const top = band && getComputedStyle(band).position === 'sticky'
+    ? Math.max(port.top, band.getBoundingClientRect().bottom) : port.top;
+  let best = null;
+  let area = 0;
+  for (const stop of stops) {
+    const box = stop.getBoundingClientRect();
+    // Later slabs cover earlier ones even though both are still pinned.
+    const bottom = getComputedStyle(stop).position === 'sticky' && stop.nextElementSibling
+      ? Math.min(box.bottom, stop.nextElementSibling.getBoundingClientRect().top) : box.bottom;
+    const width = Math.max(0, Math.min(box.right, port.right) - Math.max(box.left, port.left));
+    const height = Math.max(0, Math.min(bottom, port.bottom) - Math.max(box.top, top));
+    if (width * height > area) {
+      area = width * height;
+      best = stop;
+    }
+  }
+  return best;
+}
+
+// Lazy photo renders can move the target. Reapply until the user scrolls.
 function restoreScrollAnchor() {
   if (!scrollAnchor) return;
-  if (scrollAnchor.appliedTop != null && detailContent.scrollTop !== scrollAnchor.appliedTop) {
+  if (scrollAnchor.appliedTop != null && !atRestoredPosition()) {
     scrollAnchor = null;
     return;
   }
   const stop = detailContent.querySelector(`.stop[data-seq="${scrollAnchor.seq}"]`);
   if (!stop) { scrollAnchor = null; return; }
-  detailContent.scrollTop += stop.getBoundingClientRect().top
-    - detailContent.getBoundingClientRect().top - scrollAnchor.offset;
+  const port = detailContent.getBoundingClientRect();
+  const box = stop.getBoundingClientRect();
+  if (getComputedStyle(detailContent).scrollSnapType.startsWith('x')) {
+    detailContent.scrollLeft += box.left - port.left + (box.width - port.width) / 2;
+  } else {
+    const band = detailContent.querySelector('.trace svg');
+    const inset = band && getComputedStyle(band).position === 'sticky' ? band.getBoundingClientRect().height : 0;
+    detailContent.scrollTop += box.top - port.top - (scrollAnchor.offset ?? inset);
+  }
   scrollAnchor.appliedTop = detailContent.scrollTop;
+  scrollAnchor.appliedLeft = detailContent.scrollLeft;
 }
 function fillDetailPhotos(photos, walkId) {
   const token = ++detailRenderToken;
@@ -1219,7 +1260,10 @@ function updateDetailFrameVars() {
   detailContent.style.setProperty('--dc-left', `${r.left}px`);
 }
 window.addEventListener('resize', () => {
-  if (document.getElementById('screen-detail').classList.contains('active')) updateDetailFrameVars();
+  if (document.getElementById('screen-detail').classList.contains('active')) {
+    updateDetailFrameVars();
+    traceScrollCheck?.();
+  }
 });
 
 function syncFilterRailToSelection() {
@@ -1494,7 +1538,8 @@ export async function showWalkDetail(walkId) {
   if (!walk) return;
   // A different walk drops any in-progress selection; re-renders of the
   // same walk (skin change, management actions) keep it.
-  if (currentDetailWalk?.id !== walk.id) selectedPhotoSeqs.clear();
+  const sameWalk = currentDetailWalk?.id === walk.id;
+  if (!sameWalk) selectedPhotoSeqs.clear();
   currentDetailWalk = walk;
   // The walk keeps the skin it was given — viewing restores that skin to
   // the rail rather than the walk inheriting whatever happens to be
@@ -1519,7 +1564,6 @@ export async function showWalkDetail(walkId) {
   // would otherwise replay it every tap.
   const trace = walk.trace || [];
   const animateTrace = lastAnimatedDetailWalk !== walkId;
-  lastAnimatedDetailWalk = walkId;
   const svg = traceSVG({ origin: walk.origin, stops: walk.stops }, trace, getSkin(currentSkin).trace, { animate: animateTrace, gate: true, scope: '#detail-content' });
 
   // Photo frames mount empty and fill asynchronously — the screen
@@ -1598,16 +1642,12 @@ export async function showWalkDetail(walkId) {
         .join('')}</div>`
     : '';
 
-  // The rebuild resets scroll, and photo frames re-mount as 120px
-  // placeholders — restoring scrollTop would clamp to the bottom. Keep
-  // the user's place instead: remember the stop at the top of the
-  // viewport (and how far it was scrolled past) and put it back.
-  const anchor = [...detailContent.querySelectorAll('.stop')]
-    .find((el) => el.getBoundingClientRect().bottom > detailContent.getBoundingClientRect().top);
-  const anchorSeq = anchor?.dataset.seq ?? null;
-  const anchorOffset = anchor
-    ? anchor.getBoundingClientRect().top - detailContent.getBoundingClientRect().top
-    : 0;
+  const changingSkin = renderedSkin !== currentSkin;
+  const visible = sameWalk && !enteringDetail ? visibleWaypoint() : null;
+  const anchor = visible ? {
+    seq: visible.dataset.seq,
+    offset: changingSkin ? null : visible.getBoundingClientRect().top - detailContent.getBoundingClientRect().top,
+  } : null;
 
   document.getElementById('detail-content').innerHTML = `
     <header>
@@ -1626,58 +1666,82 @@ export async function showWalkDetail(walkId) {
   `;
 
   applySkin();
+  renderedSkin = currentSkin;
 
   showScreen('detail');
   updateDetailFrameVars();
+  // Measure sticky destinations before they have a chance to pin.
+  if (changingSkin || enteringDetail || !sameWalk) detailContent.scrollTo(0, 0);
 
-  // Gated trace draw. The svg's animations are emitted paused — the
-  // trace does not exist yet, there is nothing to replay — and in-app
-  // JS releases them at the right moment. Snap-scroller skins
-  // (Chapters, Carousel) put the trace on its own screen, so the draw
-  // is released only once the slide's centre reaches the port's
-  // centre on the scroll axis — mandatory snap guarantees it settles
-  // there (checked per scroll event; a visibility ratio would fail
-  // for slides taller than the port). Other skins release at open:
-  // their trace plays on load, as it always has.
-  // NB: must run after showScreen — while the screen is hidden all
-  // rects are zero and the centring test would pass vacuously.
+  // Restore before testing visibility. A skin switch before the first
+  // draw must not spend the walk's animation on an unseen trace.
+  scrollAnchor = anchor;
+  restoreScrollAnchor();
   {
     if (traceScrollCheck) {
-      detailContent.removeEventListener('scroll', traceScrollCheck);
+      detailContent.removeEventListener('scroll', traceScrollCheck, true);
       traceScrollCheck = null;
     }
     const traceSvg = detailContent.querySelector('.trace svg');
     if (traceSvg?.querySelector('.tr-line')) {
       const releaseTrace = () => {
+        if (animateTrace) lastAnimatedDetailWalk = walkId;
         for (const el of traceSvg.querySelectorAll('.tr-line, .tr-dot'))
           el.style.setProperty('animation-play-state', 'running', 'important');
       };
-      const snapType = getComputedStyle(detailContent).scrollSnapType;
-      if (snapType === 'none') {
-        releaseTrace();
+      // Sticky-anchored traces (Slab's route slab, Bearing's pinned band)
+      // aren't snap slides, but releasing at open would finish the draw
+      // before a slab arrives — wait for the svg to lie fully inside the
+      // port instead (a pinned band already is, so it plays immediately).
+      const stickyTrace = getComputedStyle(traceSvg).position === 'sticky'
+        || getComputedStyle(traceSvg.closest('.trace') || traceSvg).position === 'sticky';
+      if (stickyTrace) {
+        // A pinned slab's rect stays inside the port forever — later slabs
+        // just paint over it — so "fully inside the port" alone would
+        // release at any depth, e.g. right after a rebuild re-scrolls past
+        // the slab and it looks like the draw ran at load. "In view" has
+        // to mean actually topmost AND settled: evaluated only once the
+        // scroll has stopped, so a rebuild's re-scroll or a fling passing
+        // through the visible band can't release it unseen.
+        let settleTimer = 0;
+        const check = () => {
+          clearTimeout(settleTimer);
+          settleTimer = setTimeout(() => {
+            if (traceScrollCheck !== check) return; // superseded by a rebuild
+            const port = detailContent.getBoundingClientRect();
+            const box = traceSvg.getBoundingClientRect();
+            if (box.top < port.top - 2 || box.bottom > port.bottom + 2) return;
+            const top = document.elementsFromPoint(
+              box.left + box.width / 2, box.top + box.height / 2)[0];
+            if (top && top !== traceSvg && !traceSvg.contains(top)) return;
+            detailContent.removeEventListener('scroll', check, true);
+            traceScrollCheck = null;
+            releaseTrace();
+          }, 160);
+        };
+        traceScrollCheck = check;
+        detailContent.addEventListener('scroll', check, { passive: true, capture: true });
+        check();
       } else {
-        const axis = snapType.startsWith('x') ? 'x' : 'y';
         traceScrollCheck = () => {
           const port = detailContent.getBoundingClientRect();
           const box = traceSvg.getBoundingClientRect();
-          const delta = axis === 'x'
-            ? Math.abs((box.left + box.width / 2) - (port.left + port.width / 2))
-            : Math.abs((box.top + box.height / 2) - (port.top + port.height / 2));
-          if (delta > (axis === 'x' ? port.width : port.height) * 0.1) return;
-          detailContent.removeEventListener('scroll', traceScrollCheck);
+          if (!box.width || !box.height) return;
+          // On short screens a canvas can exceed the port. In that case
+          // release when as much as can fit is visible.
+          const width = Math.min(box.right, port.right) - Math.max(box.left, port.left);
+          const height = Math.min(box.bottom, port.bottom) - Math.max(box.top, port.top);
+          if (width < Math.min(box.width, port.width) - 2 ||
+              height < Math.min(box.height, port.height) - 2) return;
+          detailContent.removeEventListener('scroll', traceScrollCheck, true);
           traceScrollCheck = null;
           releaseTrace();
         };
-        detailContent.addEventListener('scroll', traceScrollCheck, { passive: true });
+        detailContent.addEventListener('scroll', traceScrollCheck, { passive: true, capture: true });
         traceScrollCheck();
       }
     }
   }
-  // Restore the pre-rebuild viewport position now, and keep restoring it
-  // as lazy photo renders grow the placeholders (no-op on first open —
-  // the screen was hidden so no anchor was found).
-  scrollAnchor = anchorSeq != null ? { seq: anchorSeq, offset: anchorOffset } : null;
-  restoreScrollAnchor();
   // Sync the rail after the screen is visible so its geometry exists.
   renderDetailRail();
   // Re-mark the selection the rebuild just wiped (same walk only).
@@ -2178,7 +2242,13 @@ export function getCurrentSkin() { return currentSkin; }
 // Leaving the detail ends the visit: the trace draw-on is per-visit.
 // showScreen() calls this so re-opening animates again, while in-visit
 // rebuilds (skin switches) re-render without leaving and stay un-animated.
-export function resetDetailVisit() { lastAnimatedDetailWalk = null; }
+export function resetDetailVisit() {
+  lastAnimatedDetailWalk = null;
+  if (traceScrollCheck) {
+    detailContent.removeEventListener('scroll', traceScrollCheck, true);
+    traceScrollCheck = null;
+  }
+}
 
 // Detail-owned prefs, for savePrefs() in index.html.
 export function detailPrefValues() {

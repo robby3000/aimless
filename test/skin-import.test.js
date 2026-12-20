@@ -91,6 +91,20 @@ test('getSkin resolves imported skins and still falls back', () => {
   }
 });
 
+test('retired ids resolve again after import and promoted skins appear only once', () => {
+  const ids = ['neon', 'kitsch', 'bearing', 'fieldnotes', 'dusk', 'monograph', 'verdant', 'contour'];
+  const records = ids.map(id => parseSkinFile(skinFile({ id })).records[0]);
+  for (const id of ids) assert.equal(getSkin(id), SKINS[0]);
+  try {
+    setImportedSkins([{ ...GOOD, id: 'broadside' }, ...records]);
+    assert.deepEqual(allSkins(), [...SKINS, ...records]);
+    for (const record of records) assert.equal(getSkin(record.id), record);
+    assert.equal(getSkin('broadside').name, 'Broadside');
+  } finally {
+    setImportedSkins([]);
+  }
+});
+
 test('an imported skin survives scoping (usable in the detail view)', () => {
   const [rec] = parseSkinFile(skinFile({ css: 'body { background: #000; } .stop { color: #fff; }' })).records;
   const out = scopeCSS(rec.css, '#detail-content');
