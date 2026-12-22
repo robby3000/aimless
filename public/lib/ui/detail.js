@@ -638,7 +638,6 @@ function renderPublishConsent() {
   publishIntroCount.textContent = `${publishIntro.value.length}/${WALK_INTRO_MAX}`;
   document.getElementById('publish-include-bio').checked = walk.profileInclude?.bio !== false;
   document.getElementById('publish-include-links').checked = walk.profileInclude?.links !== false;
-  renderProfileSummary();
   // The ring is opt-in every build: unticked by default, honoured on rebuild.
   document.getElementById('publish-ring').checked = walk.neocities?.ring ?? false;
 }
@@ -670,14 +669,9 @@ function setWalkIntro(value) {
   }, 400);
 }
 publishIntro.addEventListener('input', () => setWalkIntro(publishIntro.value));
-// Creator profile on the build step: what the profile holds, plus the
-// per-walk include switches. Like the intro, the switches belong to the
-// walk and save on change; the profile itself is edited in its dialog.
-function renderProfileSummary() {
-  const p = getProfile();
-  const parts = [p.name, p.bio && 'about line', p.links.length && `${p.links.length} link${p.links.length === 1 ? '' : 's'}`].filter(Boolean);
-  document.getElementById('publish-profile-summary').textContent = parts.length ? parts.join(', ') : 'Nothing added yet.';
-}
+// Creator profile on the build step: the per-walk include switches.
+// Like the intro, the switches belong to the walk and save on change;
+// the profile itself is edited in its dialog.
 // The detail view mirrors the artifact: its display-name heading and
 // creator block follow the profile and the walk's include switches
 // without a full re-render.
@@ -707,7 +701,6 @@ document.getElementById('publish-include-bio').addEventListener('change', savePr
 document.getElementById('publish-include-links').addEventListener('change', saveProfileInclude);
 document.getElementById('publish-edit-profile').addEventListener('click', openProfile);
 onProfileSaved(() => {
-  renderProfileSummary();
   refreshCreatorBlock();
 });
 document.getElementById('publish-change-site').addEventListener('click', () => {
